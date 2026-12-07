@@ -63,6 +63,13 @@ class CacheManifests extends AbstractJob
         $auth = $services->get('Omeka\AuthenticationService');
         $auth->clearIdentity();
 
+        // The cached manifests are kept, so their urls should not expire, for
+        // example the signed urls of a remote store (module Access).
+        $store = $services->get('Omeka\File\Store');
+        if (method_exists($store, 'setStableUris')) {
+            $store->setStableUris(true);
+        }
+
         foreach ([2, 3] as $version) {
             if (!$this->ensureDirectory("$basePath/iiif/$version")) {
                 throw new \Common\Job\Exception\RuntimeException(

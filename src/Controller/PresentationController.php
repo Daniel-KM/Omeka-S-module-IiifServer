@@ -270,11 +270,22 @@ class PresentationController extends AbstractActionController
             // Else derivative is not enabled in module DerivativeMedia.
         }
 
+        // A cached manifest is kept, so its urls should not expire, for example
+        // the signed urls of a remote store (module Access).
+        $store = $toCache ? $resource->getServiceLocator()->get('Omeka\File\Store') : null;
+        $hasStableUris = $store && method_exists($store, 'setStableUris');
+        if ($hasStableUris) {
+            $store->setStableUris(true);
+        }
         $iiifManifest = $this->viewHelpers()->get('iiifManifest');
         try {
             $manifest = $iiifManifest($resource, $version, $accessFilter);
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
             return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+        } finally {
+            if ($hasStableUris) {
+                $store->setStableUris(false);
+            }
         }
 
         if ($toCache) {
