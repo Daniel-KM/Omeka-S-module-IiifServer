@@ -410,6 +410,15 @@ A future version will allow to use a linked media or a uri via a property.
 A full example of iiif manifest with search, autocomplete and overlay can be
 found in the [Wellcome library](https://iiif.wellcomecollection.org/presentation/v2/b19956435).
 
+#### Subtitles of videos
+
+The WebVTT files (vtt) attached to an item with a video or a sound are included
+in the manifest as subtitles of each canvas (annotations "supplementing") and as
+files to download (renderings). The language is the value of `dcterms:language`
+of the media, else the suffix of the filename, like `film_fr.vtt`. The SubRip
+files (srt) are not supported by the viewers, so they are only available as
+files to download.
+
 #### Input format of the property for structures (table of contents)
 
 IIIF allows to display [structures] of documents.
