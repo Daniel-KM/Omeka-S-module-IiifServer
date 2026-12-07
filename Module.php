@@ -427,6 +427,7 @@ class Module extends AbstractModule
         $settings = $services->get('Omeka\Settings');
         $formManager = $services->get('FormElementManager');
         $renderer->ckEditor();
+        $renderer->headScript()->appendFile($renderer->assetUrl('js/iiif-server-config.js', 'IiifServer'), 'text/javascript', ['defer' => 'defer']);
 
         $this->initDataToPopulate($settings, 'config');
         $data = $this->prepareDataToPopulate($settings, 'config');
@@ -442,10 +443,6 @@ class Module extends AbstractModule
             $form = $formManager->get(\IiifServer\Form\ConfigForm::class);
             $form->init();
             $form->setData($data);
-            // The option is used only with an external image server.
-            if (!$settings->get('iiifserver_media_api_url')) {
-                $form->get('iiifserver_media_api_identifier_infojson')->setAttribute('disabled', 'disabled');
-            }
         }
         $form->prepare();
 

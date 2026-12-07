@@ -24,6 +24,9 @@ class ConfigForm extends Form
         'manifest_canvases' => 'Canvases', // @translate
         'manifest_display' => 'Logo and display', // @translate
         'manifest_properties' => 'Properties to include or exclude', // @translate
+        'image_server_api' => 'Image API', // @translate
+        'image_server_external' => 'External image server only', // @translate
+        'image_server_pdf' => 'Pages of pdf files', // @translate
     ];
 
     protected $elementTabs = [
@@ -31,7 +34,7 @@ class ConfigForm extends Form
         'infra' => 'Infrastructure', // @translate
         'authentication' => 'Authentification', // @translate
         'metadata' => 'Metadata and rights', // @translate
-        'image_server' => 'External image server', // @translate
+        'image_server' => 'Image server', // @translate
         'bulk' => 'Bulk processing', // @translate
     ];
 
@@ -1036,25 +1039,11 @@ class ConfigForm extends Form
 
         // TODO Use the json from the image server.
         // The same keys are used in the module Image Server.
-         $this
-            ->add([
-                'name' => 'iiifserver_media_api_url',
-                'type' => CommonElement\OptionalUrl::class,
-                'options' => [
-                    'tab' => 'image_server',
-                    'label' => 'External image server base url (required to use an external server)', // @translate
-                    'info' => 'When using an external server like Cantaloupe or IIPImage. this url must be set, for example: https://iiif.example.org/iiif. All IIIF image urls will be rewritten to use this base instead of the Omeka one.', // @translate
-                ],
-                'attributes' => [
-                    'id' => 'iiifserver_media_api_url',
-                ],
-            ])
-        ;
 
         // When the module ImageServer is installed, the following settings are
         // owned by its own config form. Hide them here to avoid duplicate UI.
-        // The URL field above remains visible because it allows to override the
-        // local image server with an external one.
+        // The options of the external server remain visible, because it can
+        // override the local image server.
         if (class_exists('ImageServer\Module', false)) {
             $this
                 ->add([
@@ -1072,6 +1061,7 @@ class ConfigForm extends Form
                     'type' => CommonElement\OptionalRadio::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Default IIIF image api version', // @translate
                         'info' => 'Set the version of the iiif info.json to provide. The image server should support it.', // @translate
                         'value_options' => [
@@ -1092,6 +1082,7 @@ class ConfigForm extends Form
                     'type' => CommonElement\OptionalRadio::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Image API 1: max compliance level', // @translate
                         'label_attributes' => [
                             'style' => 'display: inline; margin-right: 1em;',
@@ -1107,6 +1098,7 @@ class ConfigForm extends Form
                     'type' => CommonElement\OptionalRadio::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Image API 2: max compliance level', // @translate
                         'label_attributes' => [
                             'style' => 'display: inline; margin-right: 1em;',
@@ -1122,6 +1114,7 @@ class ConfigForm extends Form
                     'type' => CommonElement\OptionalRadio::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Image API 3: max compliance level', // @translate
                         'label_attributes' => [
                             'style' => 'display: inline; margin-right: 1em;',
@@ -1138,6 +1131,7 @@ class ConfigForm extends Form
                     'type' => CommonElement\OptionalCheckbox::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Append the version to the url (to be set inside module.config.php currently)', // @translate
                         'info' => 'If set, the version will be appended to the url of the server: "iiif/3".', // @translate
                     ],
@@ -1152,6 +1146,7 @@ class ConfigForm extends Form
                     'type' => Element\Text::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Append a prefix to the url (to be set inside module.config.php currently)', // @ translate
                         'info' => 'If set, the prefix will be added after the version: "iiif/3/xxx".', // @ translate
                     ],
@@ -1166,6 +1161,7 @@ class ConfigForm extends Form
                     'type' => CommonElement\OptionalRadio::class,
                     'options' => [
                         'tab' => 'image_server',
+                        'element_group' => 'image_server_api',
                         'label' => 'Media identifier', // @translate
                         'info' => 'Using the full filename with extension for images allows to use an image server like Cantaloupe sharing the Omeka original files directory. In other cases, this option is not recommended because the identifier should not have an extension.', // @translate
                         'value_options' => [
@@ -1186,10 +1182,25 @@ class ConfigForm extends Form
 
         $this
             ->add([
+                'name' => 'iiifserver_media_api_url',
+                'type' => CommonElement\OptionalUrl::class,
+                'options' => [
+                    'tab' => 'image_server',
+                    'element_group' => 'image_server_external',
+                    'label' => 'External image server base url (required to use an external server)', // @translate
+                    'info' => 'When using an external server like Cantaloupe or IIPImage. this url must be set, for example: https://iiif.example.org/iiif. All IIIF image urls will be rewritten to use this base instead of the Omeka one.', // @translate
+                ],
+                'attributes' => [
+                    'id' => 'iiifserver_media_api_url',
+                ],
+            ])
+
+            ->add([
                 'name' => 'iiifserver_media_api_identifier_infojson',
                 'type' => CommonElement\OptionalCheckbox::class,
                 'options' => [
                     'tab' => 'image_server',
+                    'element_group' => 'image_server_external',
                     'label' => 'Append "info.json" to the image iiif identifier (external image server only)', // @translate
                     'info' => 'May be required with an external image server that doesn’t manage the url rewriting to /info.json (iiif specification requires a redirection with http 303). Ignored without the url of an external image server.', // @translate
                 ],
@@ -1203,6 +1214,7 @@ class ConfigForm extends Form
                 'type' => CommonElement\OptionalCheckbox::class,
                 'options' => [
                     'tab' => 'image_server',
+                    'element_group' => 'image_server_external',
                     'label' => 'The server supports non-image files', // @translate
                     'info' => 'If unchecked, audio, video, models, pdf, etc. will be served through Omeka.', // @translate
                 ],
@@ -1216,6 +1228,7 @@ class ConfigForm extends Form
                 'type' => CommonElement\OptionalCheckbox::class,
                 'options' => [
                     'tab' => 'image_server',
+                    'element_group' => 'image_server_pdf',
                     'label' => 'Display the pages of the pdf files as images of the image server', // @translate
                     'info' => 'The image server should render each page of a pdf with the identifier "file.pdf;page", like Cantaloupe. So the viewers display the pdf as images, with the search and the annotations of the ocr.', // @translate
                 ],
@@ -1229,6 +1242,7 @@ class ConfigForm extends Form
                 'type' => CommonElement\OptionalNumber::class,
                 'options' => [
                     'tab' => 'image_server',
+                    'element_group' => 'image_server_pdf',
                     'label' => 'Resolution of the pages of the pdf files rendered by the image server (dpi)', // @translate
                     'info' => 'The size of the canvas should be the size of the image. The default resolution of Cantaloupe is 150 dpi (key "processor.dpi").', // @translate
                 ],
@@ -1243,7 +1257,8 @@ class ConfigForm extends Form
                 'name' => 'iiifserver_media_api_fix_uv_mp3',
                 'type' => CommonElement\OptionalCheckbox::class,
                 'options' => [
-                    'tab' => 'image_server',
+                    'tab' => 'metadata',
+                    'element_group' => 'manifest_canvases',
                     'label' => 'Use "audio/mp4" instead of "audio/mpeg" (fix playing mp3 in Universal Viewer v4)', // @translate
                 ],
                 'attributes' => [
