@@ -102,6 +102,8 @@ trait TraitMediaInfo
      * - Canvas annotation supplementing: related to main media, like a
      *   transcription or a tei. Any other motivation can be used, except
      *   painting.
+     * - Canvas subtitles: the WebVTT files of a video or a sound, added to each
+     *   of its canvases.
      * - Canvas renderings: non-iiif alternative designed to be rendered in the
      *   viewer, like pdf, ebook, slide deck, 3D model (Universal Viewer).
      * - Manifest rendering: non-iiif alternative designed to be downloaded,
@@ -265,6 +267,19 @@ trait TraitMediaInfo
             $iiifTypes['Text'] = [];
         }
 
+        // The subtitles of a video or a sound are annotations of its canvas.
+        $canvasSubtitles = [];
+        if ($canvasPaintings && in_array(reset($canvasPaintings)['content']->type(), ['Video', 'Sound'], true)) {
+            foreach (['Text', 'Dataset', 'other'] as $bucket) {
+                foreach ($iiifTypes[$bucket] as $mediaId => $iiifType) {
+                    if ($iiifType['content']->format() === 'text/vtt') {
+                        $canvasSubtitles[$mediaId] = $iiifType;
+                        unset($iiifTypes[$bucket][$mediaId]);
+                    }
+                }
+            }
+        }
+
         // All other files are downloadable.
         $manifestRenderings += array_replace(
             $iiifTypes['Image'],
@@ -295,6 +310,11 @@ trait TraitMediaInfo
                 $this->mediaInfos[$mediaId]['on'] = 'Canvas';
                 $this->mediaInfos[$mediaId]['key'] = 'annotation';
                 $this->mediaInfos[$mediaId]['motivation'] = 'painting';
+            } elseif (isset($canvasSubtitles[$mediaId])) {
+                $this->mediaInfos[$mediaId] = $canvasSubtitles[$mediaId];
+                $this->mediaInfos[$mediaId]['on'] = 'Canvas';
+                $this->mediaInfos[$mediaId]['key'] = 'subtitles';
+                $this->mediaInfos[$mediaId]['motivation'] = 'supplementing';
             } elseif (isset($canvasSupplementings[$mediaId])) {
                 $this->mediaInfos[$mediaId] = $canvasSupplementings[$mediaId];
                 $this->mediaInfos[$mediaId]['on'] = 'Canvas';

@@ -359,40 +359,118 @@ class Canvas extends AbstractResourceType
 
     public function annotations(): array
     {
-        if (array_key_exists('annotations', $this->cache)) {
-            return $this->cache['annotations'];
+        if (!array_key_exists('annotations', $this->cache)) {
+            $this->cache['annotations'] = array_values(array_filter([
+                $this->subtitlesAnnotationPage(),
+                $this->ocrAnnotationPage(),
+            ]));
+        }
+        return $this->cache['annotations'];
+    }
+
+    /**
+     * Get the WebVTT files of the item as subtitles of the video or the sound.
+     *
+     * @link https://iiif.io/api/cookbook/recipe/0219-using-caption-file/
+     */
+    protected function subtitlesAnnotationPage(): ?array
+    {
+        $subtitles = $this->options['mediaInfos']['subtitles'] ?? [];
+        $content = $this->options['content'] ?? null;
+        if (!$subtitles || !$content || !in_array($content->type(), ['Video', 'Sound'], true)) {
+            return null;
         }
 
+        $item = $this->resource->item();
+        $mediaId = $this->resource->id();
+        $canvasId = $this->id();
+        $annotations = [];
+        foreach ($subtitles as $subtitle) {
+            /** @var \Omeka\Api\Representation\MediaRepresentation $media */
+            $media = $subtitle['resource'];
+            $language = $this->subtitleLanguage($media);
+            $label = $language && extension_loaded('intl')
+                ? mb_convert_case(\Locale::getDisplayLanguage($language, $language), MB_CASE_TITLE)
+                : ($language ?: $media->displayTitle());
+            $body = [
+                'id' => $media->originalUrl(),
+                'type' => 'Text',
+                'format' => 'text/vtt',
+                'label' => [($language ?: 'none') => [$label]],
+            ];
+            if ($language) {
+                $body['language'] = $language;
+            }
+            $annotations[] = [
+                'id' => $this->iiifUrl->__invoke($item, 'iiifserver/uri', '3', [
+                    'type' => 'annotation',
+                    'name' => $mediaId,
+                    'subtype' => 'subtitle',
+                    'subname' => $media->id(),
+                ]),
+                'type' => 'Annotation',
+                'motivation' => 'supplementing',
+                'body' => $body,
+                'target' => $canvasId,
+            ];
+        }
+
+        return [
+            'id' => $this->iiifUrl->__invoke($item, 'iiifserver/uri', '3', [
+                'type' => 'annotation-page',
+                'name' => $mediaId,
+                'subtype' => 'subtitles',
+            ]),
+            'type' => 'AnnotationPage',
+            'items' => $annotations,
+        ];
+    }
+
+    /**
+     * Get the language of subtitles from the metadata, else from the filename,
+     * like "video_fr.vtt".
+     */
+    protected function subtitleLanguage(AbstractResourceEntityRepresentation $subtitle): ?string
+    {
+        $language = (string) $subtitle->value('dcterms:language');
+        if ($language !== '') {
+            return $language;
+        }
+        return preg_match('~[._-]([a-z]{2,3}(?:-[a-z0-9]{2,8})?)\.vtt$~i', (string) $subtitle->source(), $matches)
+            ? $matches[1]
+            : null;
+    }
+
+    protected function ocrAnnotationPage(): ?array
+    {
         // OCR annotations are now produced exclusively by the IiifSearch
         // module; when it is not active, the canvas exposes no inline OCR
         // annotations. Other annotation sources (Annotate module, etc.) would
         // plug in here in the future.
-        $this->cache['annotations'] = [];
         if (!self::isMediaLikeResource($this->resource)
             || !$this->iiifSearchAnnotationUrl
             || !$this->iiifSearchAnnotationUrl->isActive()
         ) {
-            return $this->cache['annotations'];
+            return null;
         }
         $item = $this->resource->item();
         if (!$this->iiifSearchAnnotationUrl->hasOcrSource($item)) {
-            return $this->cache['annotations'];
+            return null;
         }
         $canvasIndex = (int) ($this->options['index'] ?? 1);
         // Do not advertise the OCR of a page that is not readable: the endpoint
         // of IiifSearch refuses it anyway, so the link would only add an error
         // in the viewer.
         if (!$this->isOcrExposed($item, $canvasIndex - 1)) {
-            return $this->cache['annotations'];
+            return null;
         }
         $url = $this->iiifSearchAnnotationUrl->__invoke($item, $canvasIndex, 3);
-        if ($url) {
-            $this->cache['annotations'][] = [
+        return $url
+            ? [
                 'id' => $url,
                 'type' => 'AnnotationPage',
-            ];
-        }
-        return $this->cache['annotations'];
+            ]
+            : null;
     }
 
     /**

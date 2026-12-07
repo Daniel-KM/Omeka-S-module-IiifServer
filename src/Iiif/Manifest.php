@@ -326,6 +326,7 @@ class Manifest extends AbstractResourceType
                     'mediaInfos' => [
                         'indexes' => array_column(array_filter($this->mediaInfos), 'index', 'id'),
                         'seeAlso' => array_filter($this->mediaInfos, fn ($v) => ($v['key'] ?? null) === 'seeAlso'),
+                        'subtitles' => array_filter($this->mediaInfos, fn ($v) => ($v['key'] ?? null) === 'subtitles'),
                         'annotation' => [],
                         'extraFiles' => [
                             'alto' => $this->extraFiles['alto'][$this->resource->id()] ?? null,

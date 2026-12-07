@@ -931,27 +931,18 @@ class Module extends AbstractModule
 
     protected function updateWhitelist(): void
     {
-        $settings = $this->getServiceLocator()->get('Omeka\Settings');
-
-        $whitelist = $settings->get('media_type_whitelist', []);
-        $whitelist = array_values(array_unique(array_merge(array_values($whitelist), [
-            'image/ktx2',
-            'model/gltf-binary',
-            'model/gltf+json',
-            'model/vnd.threejs+json',
-            'application/octet-stream',
-        ])));
-        $settings->set('media_type_whitelist', $whitelist);
-
-        $whitelist = $settings->get('extension_whitelist', []);
-        $whitelist = array_values(array_unique(array_merge(array_values($whitelist), [
-            'bin',
-            'glb',
-            'gltf',
-            'json',
-            'ktx2',
-        ])));
-        $settings->set('extension_whitelist', $whitelist);
+        $this->allowMediaTypes(
+            [
+                'application/octet-stream',
+                'application/x-subrip',
+                'image/ktx2',
+                'model/gltf+json',
+                'model/gltf-binary',
+                'model/vnd.threejs+json',
+                'text/vtt',
+            ],
+            ['bin', 'glb', 'gltf', 'json', 'ktx2', 'srt', 'vtt']
+        );
     }
 
     /**
