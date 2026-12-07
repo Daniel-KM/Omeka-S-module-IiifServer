@@ -81,14 +81,14 @@ class MediaController extends AbstractActionController
         // A size of 0 means a missing dimension; the maximum avoids a denial of
         // service through the memory used to draw a huge image.
         if ($width < 1 || $height < 1 || $width > 10000 || $height > 10000) {
-            return $this->viewError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'The requested size is not managed.' // @translate
             ), \Laminas\Http\Response::STATUS_CODE_400);
         }
 
         $filepath = sprintf('%s/iiif/locked/%dx%d.png', $this->basePath, $width, $height);
         if (!file_exists($filepath) && !$this->createLockedFile($filepath, $width, $height)) {
-            return $this->viewError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'The locked file cannot be prepared.' // @translate
             ), \Laminas\Http\Response::STATUS_CODE_500);
         }
@@ -199,7 +199,7 @@ class MediaController extends AbstractActionController
     {
         $media = $this->fetchResource('media');
         if (!$media) {
-            return $this->viewError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'Media #{media_id} not found.', // @translate
                 ['media_id' => $this->params('id')]
             ), \Laminas\Http\Response::STATUS_CODE_404);
@@ -213,7 +213,7 @@ class MediaController extends AbstractActionController
         // checked.
         $format = strtolower((string) $this->params('format'));
         if (pathinfo($media->filename(), PATHINFO_EXTENSION) != $format) {
-            return $this->viewError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'The IIIF server encountered an unexpected error that prevented it from fulfilling the request: the requested format is not supported.' // @translate
             ), \Laminas\Http\Response::STATUS_CODE_500);
         }
@@ -268,7 +268,7 @@ class MediaController extends AbstractActionController
                 $filepath = $this->basePath
                     . DIRECTORY_SEPARATOR . $this->getStoragePath('original', $media->filename());
                 if (!file_exists($filepath) || filesize($filepath) == 0) {
-                    return $this->viewError(new PsrMessage(
+                    return $this->errorResponse(new PsrMessage(
                         'The IIIF server encountered an unexpected error that prevented it from fulfilling the request: the resulting file is not found.' // @translate
                     ), \Laminas\Http\Response::STATUS_CODE_500);
                 }

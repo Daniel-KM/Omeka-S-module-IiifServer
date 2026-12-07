@@ -30,9 +30,6 @@
 namespace IiifServer\Controller;
 
 use Common\Stdlib\PsrMessage;
-use Laminas\View\Model\JsonModel;
-use Laminas\View\Model\ViewModel;
-use Omeka\Api\Exception\BadRequestException;
 use Omeka\Api\Representation\AbstractResourceEntityRepresentation;
 use Omeka\Api\Representation\MediaRepresentation;
 
@@ -57,7 +54,7 @@ trait IiifServerControllerTrait
 
     public function indexAction()
     {
-        return $this->jsonError(new BadRequestException(), \Laminas\Http\Response::STATUS_CODE_404);
+        return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
     }
 
     /**
@@ -78,7 +75,7 @@ trait IiifServerControllerTrait
             $routeMatch->setParam('id', $id);
         }
 
-        return $this->viewError(new PsrMessage(
+        return $this->errorResponse(new PsrMessage(
                 'The image server cannot fulfill the request: the arguments are incorrect.' // @translate
             ),
             \Laminas\Http\Response::STATUS_CODE_400
@@ -112,7 +109,7 @@ trait IiifServerControllerTrait
             : $this->fetchResource('resources');
 
         if (!$resource) {
-            return $this->jsonError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'Media #{media_id}" not found.', // @translate
                 ['media_id' => $this->params('id')]
             ), \Laminas\Http\Response::STATUS_CODE_404);
@@ -172,7 +169,7 @@ trait IiifServerControllerTrait
 
         $resource = $this->fetchResource('media');
         if (!$resource) {
-            return $this->jsonError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'Media #{media_id} not found.', // @translate
                 ['media_id' => $this->params('id')]
             ), \Laminas\Http\Response::STATUS_CODE_404);
@@ -188,12 +185,12 @@ trait IiifServerControllerTrait
             // The underlying file is no longer serviceable (missing on disk,
             // broken external server, …). The IIIF Image API spec recommends
             // 404/410 over a degraded info.json.
-            return $this->jsonError(
+            return $this->errorResponse(
                 new PsrMessage($e->getMessage()),
                 \Laminas\Http\Response::STATUS_CODE_404
             );
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
         }
 
         // Cache info for one day for browser, one week for proxy.
@@ -397,47 +394,41 @@ trait IiifServerControllerTrait
     }
 
     /**
-     * On error, the response body should be human-readable plain text or html,
-     * not json. This applies only to image api, not presentation.
+     * Error as plain text, like the iiif image api requires.
      *
-     * Nevertheless, some viewers may require json, without specifying format.
-     *
-     * @see https://iiif.io/api/image/3.0/#73-error-conditions
+     * The response is returned directly, so the mvc does not render it, for
+     * example with the internal data of the page "not found".
      */
-    protected function jsonError($exceptionOrMessage, $statusCode = 500): JsonModel
+    protected function errorResponse($exceptionOrMessage, int $statusCode = 500): \Laminas\Http\Response
     {
+        /** @var \Laminas\Http\Response $response */
         $response = $this->getResponse();
         $response->setStatusCode($statusCode);
+        $headers = $response->getHeaders();
+        $headers->addHeaderLine('Content-Type', 'text/plain; charset=utf-8');
         // Header for cors, required for access of iiif.
         if ($this->settings()->get('iiifserver_append_cors_headers')) {
-            $response->getHeaders()
-                ->addHeaderLine('Access-Control-Allow-Origin', '*');
+            $headers->addHeaderLine('Access-Control-Allow-Origin', '*');
         }
-        return new JsonModel([
-            'status' => 'error',
-            'message' => $this->viewMessage($exceptionOrMessage),
-        ]);
+        $message = $this->viewMessage($exceptionOrMessage);
+        $response->setContent($message === '' ? $response->getReasonPhrase() : $message);
+        return $response;
     }
 
     /**
-     * On error, the response body should be human-readable plain text or html,
-     * not json. This applies only to image api, not presentation.
+     * @deprecated Use errorResponse(). Kept for old versions of Image Server.
      */
-    protected function viewError($exceptionOrMessage, $statusCode = 500): ViewModel
+    protected function jsonError($exceptionOrMessage, $statusCode = 500): \Laminas\Http\Response
     {
-        $response = $this->getResponse();
-        $response->setStatusCode($statusCode);
-        // Header for cors, required for access of iif.
-        if ($this->settings()->get('iiifserver_append_cors_headers')) {
-            $response->getHeaders()
-                ->addHeaderLine('Access-Control-Allow-Origin', '*');
-        }
-        $view = new ViewModel([
-            'message' => $this->viewMessage($exceptionOrMessage),
-        ]);
-        return $view
-            ->setTerminal(true)
-            ->setTemplate('iiif-server/error');
+        return $this->errorResponse($exceptionOrMessage, (int) $statusCode);
+    }
+
+    /**
+     * @deprecated Use errorResponse(). Kept for old versions of Image Server.
+     */
+    protected function viewError($exceptionOrMessage, $statusCode = 500): \Laminas\Http\Response
+    {
+        return $this->errorResponse($exceptionOrMessage, (int) $statusCode);
     }
 
     protected function viewMessage($exceptionOrMessage): string

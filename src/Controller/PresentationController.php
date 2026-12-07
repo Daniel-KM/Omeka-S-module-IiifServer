@@ -33,7 +33,6 @@ namespace IiifServer\Controller;
 use Common\Stdlib\PsrMessage;
 use IiifServer\Iiif\AbstractResourceType;
 use Laminas\Mvc\Controller\AbstractActionController;
-use Omeka\Mvc\Exception as OmekaException;
 
 class PresentationController extends AbstractActionController
 {
@@ -41,7 +40,7 @@ class PresentationController extends AbstractActionController
 
     public function indexAction()
     {
-        return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+        return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
     }
 
     public function collectionAction()
@@ -49,7 +48,7 @@ class PresentationController extends AbstractActionController
         // A collection can be an item set or an item with external manifests.
         $resource = $this->fetchResource('resources');
         if (!$resource) {
-            return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
         }
 
         $version = $this->requestedVersion();
@@ -58,7 +57,7 @@ class PresentationController extends AbstractActionController
         try {
             $manifest = $iiifCollection($resource, $version);
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
         }
 
         return $this->iiifJsonLd($manifest, $version);
@@ -69,7 +68,7 @@ class PresentationController extends AbstractActionController
         // TODO Set the resource type to fetch resources from identifiers?
         $resources = $this->fetchResourcesAndIiifUrls();
         if (!count($resources)) {
-            return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
         }
 
         $query = $this->params()->fromQuery();
@@ -80,7 +79,7 @@ class PresentationController extends AbstractActionController
         try {
             $manifest = $iiifCollectionList($resources, $version, $currentUrl);
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
         }
 
         return $this->iiifJsonLd($manifest, $version);
@@ -93,7 +92,7 @@ class PresentationController extends AbstractActionController
         // It can be a forward from the module Image Server.
         $resource = $params['resource'] ?? $this->fetchResource('items');
         if (!$resource) {
-            return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
         }
 
         $viewHelpers = $this->viewHelpers();
@@ -113,8 +112,8 @@ class PresentationController extends AbstractActionController
         if ($hasAccessModule) {
             $accessLevelResource = $this->accessLevel($resource);
             if ($accessLevelResource === 'forbidden') {
-                return $this->jsonError(
-                    new OmekaException\PermissionDeniedException,
+                return $this->errorResponse(
+                    'Access to this resource is forbidden.', // @translate
                     \Laminas\Http\Response::STATUS_CODE_403
                 );
             }
@@ -281,7 +280,7 @@ class PresentationController extends AbstractActionController
         try {
             $manifest = $iiifManifest($resource, $version, $accessFilter);
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
         } finally {
             if ($hasStableUris) {
                 $store->setStableUris(false);
@@ -325,7 +324,7 @@ class PresentationController extends AbstractActionController
         }
         // The annotation-page (OCR) route used to live here; OCR is now served
         // by the IiifSearch module.
-        return $this->jsonError(new PsrMessage(
+        return $this->errorResponse(new PsrMessage(
             'The type "{type}" is currently only managed as uri, not url', // @translate
             ['type' => $type]
         ), \Laminas\Http\Response::STATUS_CODE_501);
@@ -344,7 +343,7 @@ class PresentationController extends AbstractActionController
 
         $name = $this->params('name');
         if (!$name) {
-            return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
         }
 
         // When the id is a clean url identifier, the id is already extracted.
@@ -352,7 +351,7 @@ class PresentationController extends AbstractActionController
         try {
             $item = $this->api()->read('items', ['id' => $id])->getContent();
         } catch (\Omeka\Api\Exception\NotFoundException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_404);
         }
 
         $viewHelpers = $this->viewHelpers();
@@ -370,7 +369,7 @@ class PresentationController extends AbstractActionController
         try {
             $manifest = $viewHelpers->get('iiifManifest')->__invoke($item, '3');
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
         }
         $found = false;
         // In iiif, here, items means canvases (so one or more files).
@@ -382,7 +381,7 @@ class PresentationController extends AbstractActionController
         }
 
         if (!$found) {
-            return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
         }
 
         if ($version === '2') {
@@ -390,7 +389,7 @@ class PresentationController extends AbstractActionController
             try {
                 $canvas = $iiifCanvas($canvas->getResource(), $name);
             } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-                return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+                return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
             }
         }
 
@@ -408,7 +407,7 @@ class PresentationController extends AbstractActionController
 
         $name = $this->params('name');
         if (!$name) {
-            return $this->jsonError(new OmekaException\NotFoundException, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse('Resource not found.', \Laminas\Http\Response::STATUS_CODE_404); // @translate
         }
 
         $api = $this->api();
@@ -418,7 +417,7 @@ class PresentationController extends AbstractActionController
         try {
             $api->read('items', ['id' => $id])->getContent();
         } catch (\Omeka\Api\Exception\NotFoundException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_404);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_404);
         }
 
         try {
@@ -429,7 +428,7 @@ class PresentationController extends AbstractActionController
             try {
                 $media = $api->read('digital_objects', ['id' => $name])->getContent();
             } catch (\Throwable $e2) {
-                return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_404);
+                return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_404);
             }
         }
 
@@ -441,7 +440,7 @@ class PresentationController extends AbstractActionController
         try {
             $annotationPageLine = $iiifAnnotationList($media, null, $version);
         } catch (\IiifServer\Iiif\Exception\RuntimeException $e) {
-            return $this->jsonError($e, \Laminas\Http\Response::STATUS_CODE_400);
+            return $this->errorResponse($e, \Laminas\Http\Response::STATUS_CODE_400);
         }
 
         return $this->iiifJsonLd($annotationPageLine, $version);

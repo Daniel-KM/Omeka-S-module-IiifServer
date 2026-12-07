@@ -45,7 +45,7 @@ class NoopServerController extends AbstractActionController
     {
         $resource = $this->fetchResource('media');
         if (!$resource) {
-            return $this->viewError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'Media #{media_id} not found.', // @translate
                 ['media_id' => $this->params('id')]
             ), \Laminas\Http\Response::STATUS_CODE_404);
@@ -57,7 +57,7 @@ class NoopServerController extends AbstractActionController
             return $this->forward()->dispatch(\IiifServer\Controller\MediaController::class, $params);
         }
 
-        return $this->jsonError(new PsrMessage(
+        return $this->errorResponse(new PsrMessage(
             'The media server is unavailable for resource #"{resource_id}".', // @translate
             ['resource_id' => $this->params('id')]
         ), \Laminas\Http\Response::STATUS_CODE_503);
@@ -67,12 +67,12 @@ class NoopServerController extends AbstractActionController
     {
         $resource = $this->fetchResource('media');
         if (!$resource) {
-            return $this->viewError(new PsrMessage(
+            return $this->errorResponse(new PsrMessage(
                 'Media #{media_id} not found.', // @translate
                 ['media_id' => $this->params('id')]
             ), \Laminas\Http\Response::STATUS_CODE_404);
         }
-        return $this->viewError(new PsrMessage(
+        return $this->errorResponse(new PsrMessage(
             'The media server is unavailable for resource #{resource_id}.', // @translate
             ['resource_id' => $this->params('id')]
         ), \Laminas\Http\Response::STATUS_CODE_503);
