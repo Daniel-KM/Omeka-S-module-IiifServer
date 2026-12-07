@@ -103,7 +103,7 @@ trait TraitMediaInfo
      *   transcription or a tei. Any other motivation can be used, except
      *   painting.
      * - Canvas subtitles: the WebVTT files of a video or a sound, added to each
-     *   of its canvases.
+     *   of its canvases and to the manifest renderings.
      * - Canvas renderings: non-iiif alternative designed to be rendered in the
      *   viewer, like pdf, ebook, slide deck, 3D model (Universal Viewer).
      * - Manifest rendering: non-iiif alternative designed to be downloaded,
@@ -274,6 +274,7 @@ trait TraitMediaInfo
                 foreach ($iiifTypes[$bucket] as $mediaId => $iiifType) {
                     if ($iiifType['content']->format() === 'text/vtt') {
                         $canvasSubtitles[$mediaId] = $iiifType;
+                        $canvasSubtitles[$mediaId]['language'] = $this->subtitleLanguage($iiifType['resource']);
                         unset($iiifTypes[$bucket][$mediaId]);
                     }
                 }
@@ -415,5 +416,20 @@ trait TraitMediaInfo
         }
 
         return $this;
+    }
+
+    /**
+     * Get the language of subtitles from the metadata, else from the filename,
+     * like "video_fr.vtt".
+     */
+    private function subtitleLanguage(AbstractResourceEntityRepresentation $subtitle): ?string
+    {
+        $language = (string) $subtitle->value('dcterms:language');
+        if ($language !== '') {
+            return $language;
+        }
+        return preg_match('~[._-]([a-z]{2,3}(?:-[a-z0-9]{2,8})?)\.vtt$~i', (string) $subtitle->source(), $matches)
+            ? $matches[1]
+            : null;
     }
 }

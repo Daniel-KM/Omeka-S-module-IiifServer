@@ -388,7 +388,7 @@ class Canvas extends AbstractResourceType
         foreach ($subtitles as $subtitle) {
             /** @var \Omeka\Api\Representation\MediaRepresentation $media */
             $media = $subtitle['resource'];
-            $language = $this->subtitleLanguage($media);
+            $language = $subtitle['language'] ?? null;
             $label = $language && extension_loaded('intl')
                 ? mb_convert_case(\Locale::getDisplayLanguage($language, $language), MB_CASE_TITLE)
                 : ($language ?: $media->displayTitle());
@@ -424,21 +424,6 @@ class Canvas extends AbstractResourceType
             'type' => 'AnnotationPage',
             'items' => $annotations,
         ];
-    }
-
-    /**
-     * Get the language of subtitles from the metadata, else from the filename,
-     * like "video_fr.vtt".
-     */
-    protected function subtitleLanguage(AbstractResourceEntityRepresentation $subtitle): ?string
-    {
-        $language = (string) $subtitle->value('dcterms:language');
-        if ($language !== '') {
-            return $language;
-        }
-        return preg_match('~[._-]([a-z]{2,3}(?:-[a-z0-9]{2,8})?)\.vtt$~i', (string) $subtitle->source(), $matches)
-            ? $matches[1]
-            : null;
     }
 
     protected function ocrAnnotationPage(): ?array

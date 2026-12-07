@@ -114,6 +114,9 @@ class Rendering extends AbstractResourceType
         $label = $format
             ? sprintf('%1$s [%2$s]', $this->type, $format)
             : $this->type;
+        if (!empty($this->options['language'])) {
+            $label .= sprintf(' (%s)', $this->options['language']);
+        }
         return ValueLanguage::output(['none' => [$label]]);
     }
 

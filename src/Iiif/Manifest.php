@@ -194,7 +194,10 @@ class Manifest extends AbstractResourceType
         // Use mediaInfos directly: it preserves insertion order, already
         // excludes private media, and avoids rebuilding representations.
         foreach ($this->mediaInfos as $mediaInfo) {
-            if (empty($mediaInfo) || ($mediaInfo['on'] ?? null) !== 'Manifest') {
+            // The subtitles are available to download too.
+            if (empty($mediaInfo)
+                || (($mediaInfo['on'] ?? null) !== 'Manifest' && ($mediaInfo['key'] ?? null) !== 'subtitles')
+            ) {
                 continue;
             }
             $media = $mediaInfo['resource'];
@@ -218,6 +221,7 @@ class Manifest extends AbstractResourceType
                     'siteSlug' => $siteSlug,
                     'content' => $mediaInfo['content'],
                     'on' => 'Manifest',
+                    'language' => $mediaInfo['language'] ?? null,
                 ])
                 ->setResource($media);
             if ($rendering->id() && $rendering->type()) {

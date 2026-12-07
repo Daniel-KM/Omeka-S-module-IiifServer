@@ -294,6 +294,8 @@ abstract class AbstractResourceType extends AbstractType
         'text/html' => 'Web page',
         'text/xml' => 'XML',
         'text/vnd.hocr+html' => 'hOCR',
+        'text/vtt' => 'Subtitles WebVTT',
+        'application/x-subrip' => 'Subtitles SubRip',
 
         'application/x-gzip' => 'Archive Zip',
         'application/x-ms-wmp' => 'Video Windows',
