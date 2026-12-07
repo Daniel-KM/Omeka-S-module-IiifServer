@@ -638,3 +638,11 @@ if (version_compare($oldVersion, '3.6.36', '<')) {
         $messenger->addNotice($message);
     }
 }
+
+if (version_compare($oldVersion, '3.6.38', '<')) {
+    $this->allowMediaTypes(['application/x-subrip', 'text/vtt'], ['srt', 'vtt']);
+    $message = new PsrMessage(
+        'The WebVTT files attached to an item with a video or a sound are included in the manifest as subtitles and as files to download.' // @translate
+    );
+    $messenger->addSuccess($message);
+}
