@@ -23,7 +23,7 @@ class ExternalImageServerTest extends IiifServerControllerTestCase
 
     /**
      * Without an external server, the info.json response comes from IiifServer
-     * as json, even for an error.
+     * and an error is plain text, as required by the iiif image api.
      */
     public function testIiifImageInfoContentType(): void
     {
@@ -32,7 +32,8 @@ class ExternalImageServerTest extends IiifServerControllerTestCase
         $this->dispatch('/iiif/3/' . $mediaId . '/info.json');
         $contentType = $this->getResponse()->getHeaders()
             ->get('Content-Type')->getFieldValue();
-        $this->assertStringContainsString('json', $contentType);
+        $this->assertStringContainsString('text/plain', $contentType);
+        $this->assertNotSame('', $this->getResponse()->getContent());
     }
 
     /**

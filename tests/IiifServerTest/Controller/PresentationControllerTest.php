@@ -30,6 +30,17 @@ class PresentationControllerTest extends IiifServerControllerTestCase
         $this->assertResponseStatusCode(404);
     }
 
+    /**
+     * An error is plain text, without the internal data of the mvc.
+     */
+    public function testManifestErrorIsPlainText(): void
+    {
+        $this->dispatch('/iiif/3/' . 999999 . '/manifest');
+        $this->assertResponseStatusCode(404);
+        $this->assertResponseHeaderContains('Content-Type', 'text/plain; charset=utf-8');
+        $this->assertSame('Resource not found.', $this->getResponse()->getContent());
+    }
+
     public function testCollectionActionCanBeAccessed(): void
     {
         $itemSet = $this->createItemSet();
