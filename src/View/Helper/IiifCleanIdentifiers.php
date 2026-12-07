@@ -72,9 +72,7 @@ class IiifCleanIdentifiers extends AbstractHelper
         }
 
         if ($isResource) {
-            $in = $isSingle
-                ? $first->id()
-                : array_map($returnId, $in);
+            $in = array_map($returnId, $in);
         }
 
         // Always return raw identifiers: the Laminas router handles
