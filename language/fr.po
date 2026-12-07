@@ -2,7 +2,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-09 00:00+0000\n"
+"POT-Creation-Date: 2026-12-07 00:00+0000\n"
 "PO-Revision-Date: \n"
 "Last-Translator: Daniel Berthereau <Daniel.fr@Berthereau.net>\n"
 "Language-Team: \n"
@@ -33,7 +33,7 @@ msgstr ""
 msgid "All checks passed."
 msgstr "Tous les vérifications sont correctes."
 
-#: Module.php:459
+#: Module.php:460
 msgid ""
 "The module creates manifests with the properties from each resource (item "
 "set, item and media)."
@@ -41,20 +41,20 @@ msgstr ""
 "Le module crée des manifestes avec des propriétés de chaque ressource "
 "(collection, contenu et média)."
 
-#: Module.php:460
+#: Module.php:461
 msgid "The properties below are used when some metadata are missing."
 msgstr ""
 "Les propriétés ci-dessous sont utilisées lorsque certaines données manquent."
 
-#: Module.php:461
+#: Module.php:462
 msgid "In all cases, empty properties are not set."
 msgstr "Dans tous les cas, les propriétés vides sont ignorées."
 
-#: src/Iiif/Manifest.php:274
+#: src/Iiif/Manifest.php:278
 msgid "Download all files as zip"
 msgstr "Télécharger tous les fichiers en zip"
 
-#: src/Iiif/Manifest.php:380 src/View/Helper/IiifManifest2.php:1172
+#: src/Iiif/Manifest.php:385 src/View/Helper/IiifManifest2.php:1248
 msgid "Placeholder image"
 msgstr "Image par défaut"
 
@@ -71,23 +71,23 @@ msgstr "[Contenu]"
 msgid "Dynamic list"
 msgstr "Liste dynamique"
 
-#: src/View/Helper/IiifManifest2.php:482
+#: src/View/Helper/IiifManifest2.php:505
 msgid "Download as PDF"
 msgstr "Télécharger en PDF"
 
-#: src/View/Helper/IiifManifest2.php:491
+#: src/View/Helper/IiifManifest2.php:514
 msgid "Download as XML"
 msgstr "Télécharger en XML"
 
-#: src/View/Helper/IiifManifest2.php:499
+#: src/View/Helper/IiifManifest2.php:522
 msgid "Download as ALTO XML"
 msgstr "Télécharger en XML Alto"
 
-#: src/View/Helper/IiifManifest2.php:507
+#: src/View/Helper/IiifManifest2.php:530
 msgid "Download as text"
 msgstr "Télécharger en texte"
 
-#: src/View/Helper/IiifManifest2.php:1353
+#: src/View/Helper/IiifManifest2.php:1429
 msgid ""
 "Unsupported extension. This manifest is being used as a wrapper for non-IIIF "
 "v2 content (e.g., audio, video) and is unfortunately incompatible with IIIF "
@@ -97,7 +97,7 @@ msgstr ""
 "contenu non-IIIF v2 (par exemple audio ou vidéo) et est malheureusement "
 "incompatible avec les visionneuses IIIF v2."
 
-#: src/View/Helper/IiifManifest2.php:1928
+#: src/View/Helper/IiifManifest2.php:2004
 msgid "Text of current page"
 msgstr "Texte de la page en cours"
 
@@ -458,7 +458,7 @@ msgid ""
 "can be used as structures of the manifest, with or instead of the property "
 "(option \"Structures from property and TEI file\")."
 msgstr ""
-"La table des matières d'un fichier tei associé à un élément (module Iiif "
+"La table des matières d’un fichier tei associé à un élément (module Iiif "
 "Search) peut être utilisée comme structure du manifeste, en complément ou à "
 "la place de la propriété (option « Structures issues de la propriété et du "
 "fichier tei »)."
@@ -469,7 +469,7 @@ msgid ""
 "because the manifest with the reserved medias should be read via the "
 "controller only. With Nginx, deny it in the configuration of the server."
 msgstr ""
-"L'accès direct via le web au cache des manifestes (files/iiif/) est refusé, "
+"L’accès direct via le web au cache des manifestes (files/iiif/) est refusé, "
 "car le manifeste contenant les médias réservés ne doit être consulté que via "
 "le contrôleur. Avec Nginx, bloquez cet accès dans la configuration du "
 "serveur."
@@ -481,17 +481,25 @@ msgid ""
 "number of heavy jobs running at the same time."
 msgstr ""
 "Le module optionnel {link}Job Queue{link_end} peut être installé pour éviter "
-"que les mêmes tâches en arrière-plan ne s'exécutent en parallèle et pour "
+"que les mêmes tâches en arrière-plan ne s’exécutent en parallèle et pour "
 "limiter les grosses tâches simultanées."
 
-#: Module.php:560
+#: data/scripts/upgrade.php:645
+msgid ""
+"The WebVTT files attached to an item with a video or a sound are included in "
+"the manifest as subtitles and as files to download."
+msgstr ""
+"Les fichiers WebVTT joints à un contenu avec une vidéo ou un son sont inclus "
+"dans le manifeste comme sous-titres et comme fichiers à télécharger."
+
+#: Module.php:561
 msgid ""
 "Caching manifests ({link}job #{job_id}{link_end}, {link_log}logs{link_end})"
 msgstr ""
 "Mise en cache des manifestes ({link}tâche #{job_id}{link_end}, {link_log}"
 "journaux{link_end})"
 
-#: Module.php:569
+#: Module.php:570
 msgid ""
 "Storing dimensions of images, audio and video ({link}job #{job_id}"
 "{link_end}, {link_log}logs{link_end})"
@@ -499,15 +507,15 @@ msgstr ""
 "Enregistrement des dimensions des  images, audio et video ({link}tâche "
 "#{job_id}{link_end}, {link_log}journaux{link_end})"
 
-#: Module.php:747
+#: Module.php:736
 msgid "Iiif Server: Cache manifests"
 msgstr "Iiif Server : mettre les manifestes en cache"
 
-#: Module.php:748
+#: Module.php:737
 msgid "Iiif Server: Store dimensions of medias"
 msgstr "Serveur Iiif : enregistrer les dimensions des médias"
 
-#: Module.php:749
+#: Module.php:738
 msgid ""
 "Iiif Server: Upgrade old tables of contents to new format with four columns "
 "(to do only one time for old external manifests)"
@@ -516,35 +524,35 @@ msgstr ""
 "format à quatre colonnes (à effectuer une seule fois pour les anciens "
 "manifestes externes)"
 
-#: Module.php:755
+#: Module.php:744
 msgid "IIIF Server: Manifests cache"
 msgstr "Serveur IIIF : cache des manifestes"
 
-#: Module.php:756
+#: Module.php:745
 msgid "Pre-build and cache the IIIF presentation manifests."
 msgstr "Pré-générer et mettre en cache les manifestes de présentation IIIF."
 
-#: Module.php:758 src/Form/ConfigForm.php:100
+#: Module.php:747 src/Form/ConfigForm.php:103
 msgid "Cache"
 msgstr "Cache"
 
-#: Module.php:762
+#: Module.php:751
 msgid "IIIF Server: Media dimensions"
 msgstr "Serveur IIIF : dimensions des médias"
 
-#: Module.php:763
+#: Module.php:752
 msgid "Store the dimensions (width and height) of media files."
 msgstr "Enregistrer les dimensions (largeur et hauteur) des fichiers médias."
 
-#: Module.php:765
+#: Module.php:754
 msgid "Store"
 msgstr "Stockage"
 
-#: Module.php:769
+#: Module.php:758
 msgid "IIIF Server: Tables of contents"
 msgstr "Serveur IIIF : table des matières"
 
-#: Module.php:770
+#: Module.php:759
 msgid ""
 "Upgrade old tables of contents to the new four-column format (run once for "
 "old external manifests)."
@@ -552,40 +560,49 @@ msgstr ""
 "Mettre à jour des anciennes tables des matières au nouveau format à quatre "
 "colonnes (à effectuer une seule fois pour les anciens manifestes externes)"
 
-#: Module.php:782
+#: Module.php:771
 msgid "Options to cache manifests"
 msgstr "Options pour mettre les manifestes en cache"
 
-#: Module.php:793
+#: Module.php:782
 msgid "Limit cache of manifests to specific items"
 msgstr "Limiter la mise en cache des manifestes à certains contenus"
 
-#: Module.php:804
+#: Module.php:793
 msgid "Options to store dimensions"
 msgstr "Options pour enregistrer les dimensions"
 
-#: Module.php:815
+#: Module.php:804
 msgid "Limit storage of dimensions to specific items"
 msgstr "Limiter l’enregistrement des dimensions à certains contenus"
 
-#: Module.php:826
+#: Module.php:815
 msgid "Options to upgrade table of contents"
 msgstr "Options pour mettre à jour la table des matières"
 
-#: Module.php:837
+#: Module.php:826
 msgid "Limit upgrade of tables of contents to specific items"
 msgstr "Limiter la mise à jour des tables des matières à certains contenus"
 
-#: Module.php:936
+#: Module.php:925
 msgid ""
 "Could not create or write the IIIF cache directory \"{path}\". Cache will "
 "not work unless created manually with proper permissions."
 msgstr ""
-"Impossible de créer ou d'écrire dans le répertoire de cache IIIF « {path} ». "
-"Le cache ne fonctionnera pas tant qu'il n'aura pas été créé manuellement "
-"avec les droits d'accès appropriés."
+"Impossible de créer ou d’écrire dans le répertoire de cache IIIF « {path} ». "
+"Le cache ne fonctionnera pas tant qu’il n’aura pas été créé manuellement "
+"avec les droits d’accès appropriés."
 
-#: Module.php:1016
+#: Module.php:994
+msgid ""
+"The option to append \"info.json\" to the image identifier is set, but it is "
+"ignored, because there is no external image server. It may be unset."
+msgstr ""
+"L’option qui ajoute « info.json » à l’identifiant de l’image est cochée, "
+"mais elle est ignorée, car il n’y a pas de serveur d’images externe. Elle "
+"peut être décochée."
+
+#: Module.php:1012
 msgid ""
 "The default IIIF Presentation version is {version}. Version 3 is the current "
 "standard and is recommended."
@@ -593,7 +610,7 @@ msgstr ""
 "La version par défaut de IIIF Présentation est {version}. La version 3 est "
 "la norme actuelle et est recommandée."
 
-#: Module.php:1059
+#: Module.php:1055
 msgid ""
 "Some items carry more than {threshold} images. Enabling manifest cache is "
 "recommended to avoid slow page loads."
@@ -602,17 +619,17 @@ msgstr ""
 "recommandé d’activer la mise en cache du manifeste pour éviter un chargement "
 "trop lent des pages."
 
-#: Module.php:1072
+#: Module.php:1068
 msgid "Manifest cache is enabled but directory \"{dir}\" is not writable."
 msgstr ""
 "Le cache des manifeste est activé, mais le dossier « {dir} » n’est pas "
 "accessible en écriture."
 
-#: Module.php:1085
+#: Module.php:1081
 msgid "Manifest cache is enabled and working."
 msgstr "Le cache des manifestes est activé et fonctionnel."
 
-#: Module.php:1089
+#: Module.php:1085
 msgid ""
 "Manifest cache is enabled but write/read test failed. Check directory "
 "permissions and filesystem available space."
@@ -621,13 +638,13 @@ msgstr ""
 "échoué. Vérifier les permissions du dossier et l’espace dans le système de "
 "fichiers."
 
-#: Module.php:1180
+#: Module.php:1176
 msgid "All {total} media (images, audio, video) have stored dimensions."
 msgstr ""
 "Tous les {total} médias (images, audios, vidéos) ont des dimensions "
 "enregistrées."
 
-#: Module.php:1186
+#: Module.php:1182
 msgid ""
 "Some media (images, audio, video) have no stored dimensions. Run \"Media "
 "Dimensions\" job to speed up manifest generation. The exact count is not "
@@ -639,21 +656,21 @@ msgstr ""
 "l’audit pour que cette page se charge rapidement sur les grandes "
 "installations."
 
-#: Module.php:1259
+#: Module.php:1255
 msgid "Manifest route is working (tested item #{id})."
 msgstr "La route du manifeste fonctionne (contenu testé #{id})."
 
-#: Module.php:1264
+#: Module.php:1260
 msgid "Could not reach manifest URL: {url}. Check server configuration."
 msgstr ""
 "Impossible d’accéder à l’url du manifeste : {url}. Vérifiez la configuration "
 "du serveur."
 
-#: Module.php:1269
+#: Module.php:1265
 msgid "Manifest URL {url} returned invalid JSON."
 msgstr "L’url du manifeste {url} a renvoyé un json invalide."
 
-#: Module.php:1289
+#: Module.php:1285
 msgid ""
 "The cors headers are disabled. You shall enable them to allow other "
 "libraries to access to your manifests."
@@ -661,7 +678,7 @@ msgstr ""
 "Les en-têtes CORS sont désactivés. Vous devez les activer pour permettre à "
 "d’autres bibliothèques d’accéder à vos manifestes."
 
-#: Module.php:1296
+#: Module.php:1292
 msgid ""
 "The cors headers are enabled multiple times in the config of the module and "
 "in the config of Apache or in the file .htaccess. Duplicating the cors "
@@ -674,7 +691,7 @@ msgstr ""
 "désactiver cette option dans la configuration du module, dans la "
 "configuration d’Apache ou dans le fichier .htaccess."
 
-#: Module.php:1312
+#: Module.php:1308
 msgid ""
 "When cache is enabled, you should recreate it each time the config is "
 "updated."
@@ -682,7 +699,7 @@ msgstr ""
 "Lorsque le cache est activé, vous devez le recréer à chaque mise à jour de "
 "la configuration."
 
-#: Module.php:1396
+#: Module.php:1392
 #, php-format
 msgid ""
 "The server supports encoded slashes (AllowEncodedSlashes). IIIF URLs will "
@@ -694,7 +711,7 @@ msgstr ""
 "pour les identifiants contenant « / ». Cette option peut être modifiée dans "
 "la configuration."
 
-#: Module.php:1403
+#: Module.php:1399
 #, php-format
 msgid ""
 "The server rejects encoded slashes (%%2F) in URLs (Apache default). IIIF "
@@ -711,7 +728,7 @@ msgstr ""
 "votre VirtualHost Apache, utilisez un préfixe ou recourez à des identifiants "
 "numériques."
 
-#: Module.php:1625
+#: Module.php:1621
 msgid ""
 "An external IIIF image server was detected ({server_label}). The media "
 "identifier has been set to \"filename with extension (image only)\" for "
@@ -722,7 +739,7 @@ msgstr ""
 "(image uniquement) » pour des raisons de compatibilité. Cette option peut "
 "être modifiée dans le formulaire de configuration."
 
-#: Module.php:1631
+#: Module.php:1627
 msgid ""
 "An external IIIF image server was detected ({server_label}). The current "
 "media identifier setting \"{identifier}\" is already set and likely "
@@ -733,7 +750,7 @@ msgstr ""
 "être compatible. Si les images ne s’affichent pas, vérifiez le formulaire de "
 "configuration."
 
-#: Module.php:1696
+#: Module.php:1692
 msgid ""
 "Item #{item_id} / media #{media_id}: Error getting dimensions for types "
 "\"{types}\"."
@@ -741,7 +758,7 @@ msgstr ""
 "Contenu #{item_id} / média #{media_id} : erreur lors de la récupération des "
 "dimensions pour les types « {types} »."
 
-#: src/View/Helper/IiifManifest2.php:613
+#: src/View/Helper/IiifManifest2.php:636
 msgid "elements"
 msgstr "éléments"
 
@@ -749,42 +766,46 @@ msgstr "éléments"
 msgid "No items selected."
 msgstr "Aucun contenu choisi."
 
-#: src/Job/CacheManifests.php:71
+#: src/Job/CacheManifests.php:76
 msgid "Unable to create directory \"{dir}\"."
 msgstr "Impossible de créer dossier « {dir} »."
 
-#: src/Job/CacheManifests.php:81
+#: src/Job/CacheManifests.php:87
 msgid "The job was stopped."
 msgstr "La tâche a été arrêtée."
 
-#: src/Job/CacheManifests.php:113
+#: src/Job/CacheManifests.php:119
 msgid ""
 "Item #{item_id}: Unable to write the file \"{file}\". Manifest version "
 "{version} skipped."
 msgstr ""
-"Contenu #{item_id} : impossible d'écrire le fichier existant « {file} ». La "
+"Contenu #{item_id} : impossible d’écrire le fichier existant « {file} ». La "
 "version {version} du manifeste a été ignorée."
 
-#: src/Job/CacheManifests.php:135
+#: src/Job/CacheManifests.php:141
 msgid "Item #{item_id}: Unable to create manifest {version}."
 msgstr "Contenu #{item_id} : impossible de créer le manifeste {version}."
 
-#: src/Job/CacheManifests.php:158
+#: src/Job/CacheManifests.php:164
 msgid "Item #{item_id}: Unable to store the manifest version {version}."
 msgstr ""
 "Contenu #{item_id} : impossible d’enregistrer la version {version} du "
 "manifeste."
 
-#: src/Job/CacheManifests.php:168
+#: src/Job/CacheManifests.php:177
 msgid "Item #{item_id}: iiif manifest created successfully."
 msgstr "Contenu #{item_id} : les manifestes iiif ont été créés avec succès."
 
-#: src/Job/CacheManifests.php:173
+#: src/Job/CacheManifests.php:182
 msgid "Item #{item_id}: {count} iiif manifests created successfully."
 msgstr ""
 "Contenu #{item_id} : {count} manifestes iiif ont été créés avec succès."
 
-#: src/Job/CacheManifests.php:204
+#: src/Job/CacheManifests.php:195
+msgid "No manifest could be created: {count} items failed."
+msgstr "Aucun manifeste n’a pu être créé : {count} contenus en échec."
+
+#: src/Job/CacheManifests.php:217
 msgid ""
 "The server url is unknown or local (\"{url}\"), so the manifests would "
 "contain invalid urls. Run the job from the admin interface or via the cli "
@@ -835,7 +856,11 @@ msgstr ""
 "médias vérifiés (images, audio, vidéo), {count_succeed} mesurés, "
 "{count_skipped} déjà mesurés (ignorés), {count_failed} erreurs."
 
-#: src/Job/MediaDimensions.php:329
+#: src/Job/MediaDimensions.php:244
+msgid "No media could be sized: {count} errors."
+msgstr "Aucune dimension de média n’a pu être calculée : {count} erreurs."
+
+#: src/Job/MediaDimensions.php:336
 msgid "Media #{media_id}: Error getting dimensions for types \"{types}\"."
 msgstr ""
 "Média #{media_id} : erreur lors de l’obtention des dimensions pour les types "
@@ -845,19 +870,19 @@ msgstr ""
 msgid "No property defined for structure."
 msgstr "Aucune propriété définie pour les structures."
 
-#: src/Job/UpgradeStructures.php:51
+#: src/Job/UpgradeStructures.php:50
 msgid "A query was set but invalid or empty."
 msgstr "Une requête définie est invalide ou vide."
 
-#: src/Job/UpgradeStructures.php:61
+#: src/Job/UpgradeStructures.php:59
 msgid "A query was set but returned no items."
 msgstr "La requête n’a retourné aucun contenu."
 
-#: src/Job/UpgradeStructures.php:88
+#: src/Job/UpgradeStructures.php:86
 msgid "No structure to process."
 msgstr "Aucune structure à traiter."
 
-#: src/Job/UpgradeStructures.php:119
+#: src/Job/UpgradeStructures.php:117
 msgid ""
 "Old structure for item #{item_id}:\n"
 "{toc}\n"
@@ -869,7 +894,7 @@ msgstr ""
 "Converti en :\n"
 "{toc_2}"
 
-#: src/Job/UpgradeStructures.php:127
+#: src/Job/UpgradeStructures.php:125
 msgid ""
 "A total of {count}/{total} values in property {term} were converted. "
 "{count_2} were not old table of contents and were skipped."
@@ -878,7 +903,7 @@ msgstr ""
 "converties. {count_2} ne correspondaient pas aux anciennes tables des "
 "matières et ont été ignorées."
 
-#: src/Job/UpgradeStructures.php:132
+#: src/Job/UpgradeStructures.php:130
 msgid ""
 "A total of {total} tables of contents (values in property {term}) were "
 "converted."
@@ -1004,7 +1029,7 @@ msgstr "Sommaire et attribution"
 
 #: src/Form/ConfigForm.php:21
 msgid "Homepage, provider and links"
-msgstr "Page d'accueil, fournisseur et liens"
+msgstr "Page d’accueil, fournisseur et liens"
 
 #: src/Form/ConfigForm.php:22
 msgid "Downloads"
@@ -1026,51 +1051,63 @@ msgstr "Logo et affichage"
 msgid "Properties to include or exclude"
 msgstr "Propriétés à inclure ou exclure"
 
-#: src/Form/ConfigForm.php:30
+#: src/Form/ConfigForm.php:27
+msgid "Image API"
+msgstr "API Image"
+
+#: src/Form/ConfigForm.php:28
+msgid "External image server only"
+msgstr "Serveur d’images tiers uniquement"
+
+#: src/Form/ConfigForm.php:29
+msgid "Pages of pdf files"
+msgstr "Pages des fichiers pdf"
+
+#: src/Form/ConfigForm.php:33
 msgid "Audit"
 msgstr "Audit"
 
-#: src/Form/ConfigForm.php:31
+#: src/Form/ConfigForm.php:34
 msgid "Infrastructure"
 msgstr "Infrastructure"
 
-#: src/Form/ConfigForm.php:32
+#: src/Form/ConfigForm.php:35
 msgid "Authentification"
 msgstr "Authentification"
 
-#: src/Form/ConfigForm.php:33
+#: src/Form/ConfigForm.php:36
 msgid "Metadata and rights"
 msgstr "Métadonnées et droits"
 
-#: src/Form/ConfigForm.php:34
-msgid "External image server"
-msgstr "Serveur d’images tiers"
+#: src/Form/ConfigForm.php:37
+msgid "Image server"
+msgstr "Serveur d’images"
 
-#: src/Form/ConfigForm.php:35
+#: src/Form/ConfigForm.php:38
 msgid "Bulk processing"
 msgstr "Traitement en lot"
 
-#: src/Form/ConfigForm.php:41
+#: src/Form/ConfigForm.php:44
 msgid "Not supported"
 msgstr "Non pris en charge"
 
-#: src/Form/ConfigForm.php:42
+#: src/Form/ConfigForm.php:45
 msgid "Level 0"
 msgstr "Niveau 0"
 
-#: src/Form/ConfigForm.php:43
+#: src/Form/ConfigForm.php:46
 msgid "Level 1"
 msgstr "Niveau 1"
 
-#: src/Form/ConfigForm.php:44
+#: src/Form/ConfigForm.php:47
 msgid "Level 2"
 msgstr "Niveau 2"
 
-#: src/Form/ConfigForm.php:56
+#: src/Form/ConfigForm.php:59
 msgid "Default IIIF api version of the manifest"
 msgstr "Version API IIIF par défaut pour le manifeste"
 
-#: src/Form/ConfigForm.php:57
+#: src/Form/ConfigForm.php:60
 msgid ""
 "Set the version of the manifest to provide. Note that the version is "
 "automatically selected when a request specifies it in headers, or via the "
@@ -1080,19 +1117,19 @@ msgstr ""
 "automatiquement choisie quand la requête l’indique dans les entêtes ou via "
 "l’url spécifique (iiif/2/ ou iiif/3/)."
 
-#: src/Form/ConfigForm.php:59
+#: src/Form/ConfigForm.php:62
 msgid "2"
 msgstr "2"
 
-#: src/Form/ConfigForm.php:60
+#: src/Form/ConfigForm.php:63
 msgid "3"
 msgstr "3"
 
-#: src/Form/ConfigForm.php:73
+#: src/Form/ConfigForm.php:76
 msgid "Append CORS headers to web server response"
 msgstr "Ajouter les entêtes CORS à la réponse du serveur"
 
-#: src/Form/ConfigForm.php:74
+#: src/Form/ConfigForm.php:77
 msgid ""
 "CORS (\"Cross Origin Resource Sharing\") headers are required to share "
 "manifests and media. They are generally managed by the web server, but, if "
@@ -1104,7 +1141,7 @@ msgstr ""
 "serveur web, mais, si ce n’est pas le cas, ils peuvent être ajoutés ici. Ils "
 "ne doivent pas être ajoutés plusieurs fois, sinon ils seront désactivés."
 
-#: src/Form/ConfigForm.php:75
+#: src/Form/ConfigForm.php:78
 msgid ""
 "https://gitlab.com/Daniel-KM/Omeka-S-module-IiifServer#CORS-Cross-Origin-"
 "Resource-Sharing)"
@@ -1112,16 +1149,16 @@ msgstr ""
 "https://gitlab.com/Daniel-KM/Omeka-S-module-IiifServer#CORS-Cross-Origin-"
 "Resource-Sharing)"
 
-#: src/Form/ConfigForm.php:87
+#: src/Form/ConfigForm.php:90
 msgid "Output pretty indented json"
 msgstr "Produire une sortie json indentée"
 
-#: src/Form/ConfigForm.php:88
+#: src/Form/ConfigForm.php:91
 msgid "Recommended only if your server zip json automatically."
 msgstr ""
 "Conseillé seulement si votre serveur peut zipper du json automatiquement."
 
-#: src/Form/ConfigForm.php:101
+#: src/Form/ConfigForm.php:104
 msgid ""
 "A cache may be required when there are more than 100 to 1000 media, "
 "depending on server, or when there are many visitors."
@@ -1129,40 +1166,40 @@ msgstr ""
 "Un cache peut être nécessaire lorsqu’il y a entre 100 et 1 000 médias, selon "
 "le serveur, ou lorsque le nombre de visiteurs est important."
 
-#: src/Form/ConfigForm.php:103
+#: src/Form/ConfigForm.php:106
 msgid "Cache manifest for instant access"
 msgstr "Mettre les manifestes en cache pour un accès instantané"
 
-#: src/Form/ConfigForm.php:104
+#: src/Form/ConfigForm.php:107
 msgid "Create manifest in real time"
 msgstr "Créer les manifestes en temps réel"
 
-#: src/Form/ConfigForm.php:118
+#: src/Form/ConfigForm.php:121
 msgid "Append version to url (to be set inside module.config.php currently)"
 msgstr ""
 "Ajouter la version à l’url (à définir dans le fichier module.config.php)"
 
-#: src/Form/ConfigForm.php:119 src/Form/ConfigForm.php:1142
+#: src/Form/ConfigForm.php:122 src/Form/ConfigForm.php:1136
 msgid ""
 "If set, the version will be appended to the url of the server: \"iiif/3\"."
 msgstr "Si coché, la version sera ajoutée à l’url du serveur : « iiif/3 »."
 
-#: src/Form/ConfigForm.php:132
+#: src/Form/ConfigForm.php:135
 msgid "Use the identifiers from Clean Url"
 msgstr "Utiliser les identifiants de Clean Url"
 
-#: src/Form/ConfigForm.php:133
+#: src/Form/ConfigForm.php:136
 msgid "Use the identifiers from Clean Url (unavailable)"
 msgstr "Utiliser les identifiants de Clean Url (indisponible)"
 
-#: src/Form/ConfigForm.php:145
+#: src/Form/ConfigForm.php:148
 msgid ""
 "Prefix to use for identifier (to be set inside module.config.php currently)"
 msgstr ""
 "Préfixe à utiliser pour l’identifiant (à indiquer dans le fichier "
 "module.config.php actuellement)"
 
-#: src/Form/ConfigForm.php:146
+#: src/Form/ConfigForm.php:149
 #, php-format
 msgid ""
 "Allows to check identifiers that contains \"/\" from \"ark:/12345/xxx\" and "
@@ -1171,11 +1208,11 @@ msgstr ""
 "Vérifie les identifiants qui contiennent une « / » dans « ark:/12345/xxx » "
 "et « ark:%2F12345%2Fxxx » (exemple: « ark:/12345/ »)."
 
-#: src/Form/ConfigForm.php:163
+#: src/Form/ConfigForm.php:166
 msgid "Force base of url (from)"
 msgstr "Force l’url de base (de)"
 
-#: src/Form/ConfigForm.php:164
+#: src/Form/ConfigForm.php:167
 msgid ""
 "When a proxy or a firewall is used, or when the config is specific, it may "
 "be needed to change the base url. For example, when the server is secured, "
@@ -1186,31 +1223,31 @@ msgstr ""
 "base. Par exemple, quand le serveur est sécurisé, le « http: » peut être "
 "remplacé par « https: »."
 
-#: src/Form/ConfigForm.php:176
+#: src/Form/ConfigForm.php:179
 msgid "Force base of url (to)"
 msgstr "Forcer l’url de base (vers)"
 
-#: src/Form/ConfigForm.php:192
+#: src/Form/ConfigForm.php:195
 msgid "These settings require the module Access."
 msgstr "Ces paramètres requiert le module Access."
 
-#: src/Form/ConfigForm.php:201
+#: src/Form/ConfigForm.php:204
 msgid "Skip check of access rights to files"
 msgstr "Ignorer la vérification des droits d’accès aux fichiers"
 
-#: src/Form/ConfigForm.php:202
+#: src/Form/ConfigForm.php:205
 msgid "If set, all public and restricted files will be displayed."
 msgstr "Si coché, tous les médias publics et restreint seront affichés."
 
-#: src/Form/ConfigForm.php:214
+#: src/Form/ConfigForm.php:217
 msgid "Hide ocr for reserved resources"
 msgstr "Masquer l’ocr pour les ressources à accès réservé"
 
-#: src/Form/ConfigForm.php:226
+#: src/Form/ConfigForm.php:229
 msgid "Property supplying an external manifest"
 msgstr "Propriété fournissant un manifeste tiers"
 
-#: src/Form/ConfigForm.php:227
+#: src/Form/ConfigForm.php:230
 msgid ""
 "External or static manifests can be more customized and may be quicker to be "
 "loaded. Usually, the property is \"dcterms:hasFormat\" or "
@@ -1220,20 +1257,20 @@ msgstr ""
 "rapides à charger. Généralement, la propriété utilisée est "
 "« dcterms:hasFormat » ou « dcterms:isFormatOf »."
 
-#: src/Form/ConfigForm.php:235 src/Form/ConfigForm.php:257
-#: src/Form/ConfigForm.php:276 src/Form/ConfigForm.php:468
-#: src/Form/ConfigForm.php:508 src/Form/ConfigForm.php:537
-#: src/Form/ConfigForm.php:607 src/Form/ConfigForm.php:639
-#: src/Form/ConfigForm.php:708 src/Form/ConfigForm.php:748
-#: src/Form/ConfigForm.php:793 src/Form/ConfigForm.php:875
+#: src/Form/ConfigForm.php:238 src/Form/ConfigForm.php:260
+#: src/Form/ConfigForm.php:279 src/Form/ConfigForm.php:471
+#: src/Form/ConfigForm.php:511 src/Form/ConfigForm.php:540
+#: src/Form/ConfigForm.php:610 src/Form/ConfigForm.php:642
+#: src/Form/ConfigForm.php:711 src/Form/ConfigForm.php:751
+#: src/Form/ConfigForm.php:796 src/Form/ConfigForm.php:878
 msgid "Select a property…"
 msgstr "Choisir une propriété…"
 
-#: src/Form/ConfigForm.php:245
+#: src/Form/ConfigForm.php:248
 msgid "Property to use for summary or description"
 msgstr "Propriété à utiliser pour le sommaire ou la description"
 
-#: src/Form/ConfigForm.php:246
+#: src/Form/ConfigForm.php:249
 msgid ""
 "If any, the first metadata of the record will be added in all manifests and "
 "viewers for main description. It’s recommended to use \"Dublin "
@@ -1243,15 +1280,15 @@ msgstr ""
 "manifestes et visionneuses pour la description principale. Il est recommandé "
 "d’utiliser « Dublin Core : Référence bibliographique »."
 
-#: src/Form/ConfigForm.php:250
+#: src/Form/ConfigForm.php:253
 msgid "Template description"
 msgstr "Description du modèle"
 
-#: src/Form/ConfigForm.php:267
+#: src/Form/ConfigForm.php:270
 msgid "Property to use for Attribution"
 msgstr "Propriété à utiliser pour l’attribution"
 
-#: src/Form/ConfigForm.php:268
+#: src/Form/ConfigForm.php:271
 msgid ""
 "If any, the first metadata of the resource will be added in all manifests "
 "and viewers to indicate the attribution."
@@ -1259,11 +1296,11 @@ msgstr ""
 "Si présent, la première valeur de la ressource sera ajoutée à tous les "
 "manifestes et visionneuses comme attribution."
 
-#: src/Form/ConfigForm.php:286
+#: src/Form/ConfigForm.php:289
 msgid "Default attribution"
 msgstr "Attribution par défaut"
 
-#: src/Form/ConfigForm.php:287
+#: src/Form/ConfigForm.php:290
 msgid ""
 "If any, and if there is no metadata for the property above, this text will "
 "be added in all manifests and viewers. It will be used as pop up in the "
@@ -1273,209 +1310,209 @@ msgstr ""
 "sera ajouté dans tous les manifestes et visionneuses. Il sera également "
 "utilisé comme fenêtre contextuelle par Universal Viewer."
 
-#: src/Form/ConfigForm.php:291
+#: src/Form/ConfigForm.php:294
 msgid "Provided by Example Organization"
 msgstr "Mis à disposition par l’organisation Exemple"
 
-#: src/Form/ConfigForm.php:301
+#: src/Form/ConfigForm.php:304
 msgid "Rights (license)"
 msgstr "Droits (licence)"
 
-#: src/Form/ConfigForm.php:303
+#: src/Form/ConfigForm.php:306
 msgid "No mention"
 msgstr "Pas de mention"
 
-#: src/Form/ConfigForm.php:304
+#: src/Form/ConfigForm.php:307
 msgid "Specified text below (only for iiif 2.0)"
 msgstr "Texte indiqué ci-dessous (seulement pour iiif 2.0)"
 
-#: src/Form/ConfigForm.php:305
+#: src/Form/ConfigForm.php:308
 msgid "Specified license below"
 msgstr "Licence indiquée ci-dessous"
 
-#: src/Form/ConfigForm.php:306 src/Form/ConfigForm.php:440
-#: src/Form/ConfigForm.php:483 src/Form/ConfigForm.php:850
+#: src/Form/ConfigForm.php:309 src/Form/ConfigForm.php:443
+#: src/Form/ConfigForm.php:486 src/Form/ConfigForm.php:853
 msgid "Property specified below"
 msgstr "Propriété indiquée ci-dessous"
 
-#: src/Form/ConfigForm.php:307
+#: src/Form/ConfigForm.php:310
 msgid "Property if any, else specified license text (only for iiif 2.0)"
 msgstr ""
 "Propriété si présente, sinon le texte de la licence (seulement pour iiif "
 "v2.0)"
 
-#: src/Form/ConfigForm.php:308
+#: src/Form/ConfigForm.php:311
 msgid "Property if any, else specified license"
 msgstr "Propriété si présente, sinon la licence indiquée"
 
-#: src/Form/ConfigForm.php:323
+#: src/Form/ConfigForm.php:326
 msgid "Property to use for rights"
 msgstr "Propriété à utiliser pour les droits"
 
-#: src/Form/ConfigForm.php:324
+#: src/Form/ConfigForm.php:327
 msgid "Select one or more properties: the first value will be used."
 msgstr ""
 "Choisissez une ou plusieurs propriétés : la première valeur sera utilisée."
 
-#: src/Form/ConfigForm.php:332
+#: src/Form/ConfigForm.php:335
 msgid "Select properties…"
 msgstr "Choisir des propriétés…"
 
-#: src/Form/ConfigForm.php:342
+#: src/Form/ConfigForm.php:345
 msgid "Uri of the license or rights"
 msgstr "Uri de la licence ou des droits"
 
-#: src/Form/ConfigForm.php:347
+#: src/Form/ConfigForm.php:350
 msgid "Uri below"
 msgstr "Uri ci-dessous"
 
-#: src/Form/ConfigForm.php:350
+#: src/Form/ConfigForm.php:353
 msgid "Creative Commons 0"
 msgstr "Creative Commons 0"
 
-#: src/Form/ConfigForm.php:352
+#: src/Form/ConfigForm.php:355
 msgid "Creative Commons CC0 Universal Public Domain Dedication"
 msgstr "Creative Commons CC0 Placé dans le domaine public"
 
-#: src/Form/ConfigForm.php:357
+#: src/Form/ConfigForm.php:360
 msgid "Creative Commons 3.0 International"
 msgstr "Creative Commons Attribution 3.0 International"
 
-#: src/Form/ConfigForm.php:359
+#: src/Form/ConfigForm.php:362
 msgid "Creative Commons Attribution 3.0 International"
 msgstr "Creative Commons Attribution 3.0 International"
 
-#: src/Form/ConfigForm.php:360
+#: src/Form/ConfigForm.php:363
 msgid "Creative Commons Attribution-ShareAlike 3.0 International"
 msgstr ""
 "Creative Commons Attribution - Partage dans les mêmes conditions 3.0 "
 "International"
 
-#: src/Form/ConfigForm.php:361
+#: src/Form/ConfigForm.php:364
 msgid "Creative Commons Attribution-NonCommercial 3.0 International"
 msgstr ""
 "Creative Commons Attribution - Pas d’utilisation commerciale 3.0 "
 "International"
 
-#: src/Form/ConfigForm.php:362
+#: src/Form/ConfigForm.php:365
 msgid "Creative Commons Attribution-NonCommercial-ShareAlike 3.0 International"
 msgstr ""
 "Creative Commons Attribution - Pas d’utilisation commerciale - Partage dans "
 "les mêmes conditions 3.0 International"
 
-#: src/Form/ConfigForm.php:363
+#: src/Form/ConfigForm.php:366
 msgid ""
 "Creative Commons Attribution-NonCommercial-NoDerivatives 3.0 International"
 msgstr ""
 "Creative Commons Attribution - Pas d’utilisation commerciale - Pas de "
 "modification 3.0 International"
 
-#: src/Form/ConfigForm.php:364
+#: src/Form/ConfigForm.php:367
 msgid "Creative Commons Attribution-NoDerivatives 3.0 International"
 msgstr "Creative Commons Attribution - Pas de modification 3.0 International"
 
-#: src/Form/ConfigForm.php:369
+#: src/Form/ConfigForm.php:372
 msgid "Creative Commons 4.0 International"
 msgstr "Creative Commons Attribution 4.0 International"
 
-#: src/Form/ConfigForm.php:371
+#: src/Form/ConfigForm.php:374
 msgid "Creative Commons Attribution 4.0 International"
 msgstr "Creative Commons Attribution 4.0 International"
 
-#: src/Form/ConfigForm.php:372
+#: src/Form/ConfigForm.php:375
 msgid "Creative Commons Attribution-ShareAlike 4.0 International"
 msgstr ""
 "Creative Commons Attribution - Partage dans les mêmes conditions 4.0 "
 "International"
 
-#: src/Form/ConfigForm.php:373
+#: src/Form/ConfigForm.php:376
 msgid "Creative Commons Attribution-NonCommercial 4.0 International"
 msgstr ""
 "Creative Commons Attribution - Pas d’utilisation commerciale 4.0 "
 "International"
 
-#: src/Form/ConfigForm.php:374
+#: src/Form/ConfigForm.php:377
 msgid "Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International"
 msgstr ""
 "Creative Commons Attribution - Pas d’utilisation commerciale - Partage dans "
 "les mêmes conditions 4.0 International"
 
-#: src/Form/ConfigForm.php:375
+#: src/Form/ConfigForm.php:378
 msgid ""
 "Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International"
 msgstr ""
 "Creative Commons Attribution - Pas d’utilisation commerciale - Pas de "
 "modification 4.0 International"
 
-#: src/Form/ConfigForm.php:376
+#: src/Form/ConfigForm.php:379
 msgid "Creative Commons Attribution-NoDerivatives 4.0 International"
 msgstr "Creative Commons Attribution - Pas de modification 4.0 International"
 
-#: src/Form/ConfigForm.php:381
+#: src/Form/ConfigForm.php:384
 msgid "Rights Statements"
 msgstr "Déclaration des droits"
 
-#: src/Form/ConfigForm.php:383
+#: src/Form/ConfigForm.php:386
 msgid "In Copyright"
 msgstr "Protégé par le droit d’auteur"
 
-#: src/Form/ConfigForm.php:384
+#: src/Form/ConfigForm.php:387
 msgid "In Copyright - Rights-holder(s) Unlocatable or Unidentifiable"
 msgstr ""
 "Protégé par le droit d’auteur - Titulaire(s) des droits impossible(s) à "
 "localiser ou à identifier"
 
-#: src/Form/ConfigForm.php:385
+#: src/Form/ConfigForm.php:388
 msgid "In Copyright - Non-Commercial Use Permitted"
 msgstr "Protégé par le droit d’auteur - Utilisation non commerciale autorisée"
 
-#: src/Form/ConfigForm.php:386
+#: src/Form/ConfigForm.php:389
 msgid "In Copyright - Educational Use Permitted"
 msgstr ""
 "Protégé par le droit d’auteur - Utilisation à des fins pédagogiques autorisée"
 
-#: src/Form/ConfigForm.php:387
+#: src/Form/ConfigForm.php:390
 msgid "In Copyright - EU Orphan Work"
 msgstr "Protégé par le droit d’auteur - Œuvre Orpheline de l’UE"
 
-#: src/Form/ConfigForm.php:388
+#: src/Form/ConfigForm.php:391
 msgid "No Copyright - Other Known Legal Restrictions"
 msgstr ""
 "Absence de protection par le droit d’auteur - Autres restrictions juridiques "
 "connues"
 
-#: src/Form/ConfigForm.php:389
+#: src/Form/ConfigForm.php:392
 msgid "No Copyright - Contractual Restrictions"
 msgstr ""
 "Absence de protection par le droit d’auteur - Restrictions contractuelles"
 
-#: src/Form/ConfigForm.php:390
+#: src/Form/ConfigForm.php:393
 msgid "No Copyright - Non-Commercial Use Only"
 msgstr ""
 "Absence de protection par le droit d’auteur - Utilisation à des fins "
 "uniquement non commerciales"
 
-#: src/Form/ConfigForm.php:391
+#: src/Form/ConfigForm.php:394
 msgid "No Copyright - United States"
 msgstr "Absence de protection par le droit d’auteur - États-Unis"
 
-#: src/Form/ConfigForm.php:392
+#: src/Form/ConfigForm.php:395
 msgid "No Known Copyright"
 msgstr "Absence de protection connue par le droit d’auteur"
 
-#: src/Form/ConfigForm.php:393
+#: src/Form/ConfigForm.php:396
 msgid "Copyright Undetermined"
 msgstr "Droit d’auteur indéterminé"
 
-#: src/Form/ConfigForm.php:394
+#: src/Form/ConfigForm.php:397
 msgid "Copyright Not Evaluated"
 msgstr "Droit d’auteur non évalué"
 
-#: src/Form/ConfigForm.php:410
+#: src/Form/ConfigForm.php:413
 msgid "Uri of the rights/license when unselected above"
 msgstr "Uri des droits ou de la licence si non indiquée ci-dessus"
 
-#: src/Form/ConfigForm.php:411
+#: src/Form/ConfigForm.php:414
 msgid ""
 "For IIIF v3, the license of the item must be an url from https://"
 "creativecommons.org or https://rightsstatements.org."
@@ -1483,63 +1520,63 @@ msgstr ""
 "La licence du contenu doit être une url de https://creativecommons.org ou "
 "https://rightsstatements.org."
 
-#: src/Form/ConfigForm.php:423
+#: src/Form/ConfigForm.php:426
 msgid "Default license text (only for iiif 2.0)"
 msgstr "Licence par défaut (seulement pour IIIF v2.0)"
 
-#: src/Form/ConfigForm.php:436
+#: src/Form/ConfigForm.php:439
 msgid "Resource page"
 msgstr "Page de la ressource"
 
-#: src/Form/ConfigForm.php:437 src/Form/ConfigForm.php:461
+#: src/Form/ConfigForm.php:440 src/Form/ConfigForm.php:464
 msgid ""
 "In some cases, the resources are external and the link to it may be specific."
 msgstr ""
 "Dans certains cas, les ressources sont externes et leur lien doit être "
 "spécifique."
 
-#: src/Form/ConfigForm.php:439
+#: src/Form/ConfigForm.php:442
 msgid "No link"
 msgstr "Pas de lien"
 
-#: src/Form/ConfigForm.php:441
+#: src/Form/ConfigForm.php:444
 msgid "Resource page (default site)"
 msgstr "Page de la ressource (site principal)"
 
-#: src/Form/ConfigForm.php:442
+#: src/Form/ConfigForm.php:445
 msgid "Resource pages (all sites)"
 msgstr "Pages de la ressource (tous les sites)"
 
-#: src/Form/ConfigForm.php:443
+#: src/Form/ConfigForm.php:446
 msgid "Property if any, else resource page (defaut site)"
 msgstr "Propriété si présente, sinon la page de la ressource (site principal)"
 
-#: src/Form/ConfigForm.php:444
+#: src/Form/ConfigForm.php:447
 msgid "Property if any, else resource pages (all sites)"
 msgstr ""
 "Propriété si présente, sinon les pages de la ressource (tous les sites)"
 
-#: src/Form/ConfigForm.php:445
+#: src/Form/ConfigForm.php:448
 msgid "Default site home page (not recommended)"
 msgstr "Page d’accueil du site principal (déconseillé)"
 
-#: src/Form/ConfigForm.php:446
+#: src/Form/ConfigForm.php:449
 msgid "Site home pages (not recommended)"
 msgstr "Pages d’accueil des sites (déconseillé)"
 
-#: src/Form/ConfigForm.php:447
+#: src/Form/ConfigForm.php:450
 msgid "Api (not recommended)"
 msgstr "Api (déconseillé)"
 
-#: src/Form/ConfigForm.php:460
+#: src/Form/ConfigForm.php:463
 msgid "Property for resource link"
 msgstr "Propriété pour les liens vers la ressource"
 
-#: src/Form/ConfigForm.php:478
+#: src/Form/ConfigForm.php:481
 msgid "Provider"
 msgstr "Fournisseur de données"
 
-#: src/Form/ConfigForm.php:479
+#: src/Form/ConfigForm.php:482
 msgid ""
 "An organization or person that contributed to providing the content of the "
 "resource. The address, web site, logo, etc. can be appended."
@@ -1547,39 +1584,39 @@ msgstr ""
 "Une organisation ou une personne ayant contribué à la création du contenu de "
 "la ressource. L’adresse, le site web, le logo, etc. peuvent être ajoutés."
 
-#: src/Form/ConfigForm.php:484
+#: src/Form/ConfigForm.php:487
 msgid "Agent specified below"
 msgstr "Agent indiqué ci-dessous"
 
-#: src/Form/ConfigForm.php:485
+#: src/Form/ConfigForm.php:488
 msgid "Simple data from main parameters"
 msgstr "Valeurs simples issues des paramètres généraux"
 
-#: src/Form/ConfigForm.php:486
+#: src/Form/ConfigForm.php:489
 msgid "Property if any, else agent"
 msgstr "Propriété si présente, sinon agent"
 
-#: src/Form/ConfigForm.php:487
+#: src/Form/ConfigForm.php:490
 msgid "Property if any, else simple"
 msgstr "Propriété si présente, sinon simple"
 
-#: src/Form/ConfigForm.php:501
+#: src/Form/ConfigForm.php:504
 msgid "Property for provider"
 msgstr "Propriété pour le fournisseur de ressources"
 
-#: src/Form/ConfigForm.php:517
+#: src/Form/ConfigForm.php:520
 msgid "Provider (as json)"
 msgstr "Fournisseur de données (en json)"
 
-#: src/Form/ConfigForm.php:530
+#: src/Form/ConfigForm.php:533
 msgid "Property for machine-readable \"See also\" links"
 msgstr "Propriété pour les liens machines « Voir aussi »"
 
-#: src/Form/ConfigForm.php:547
+#: src/Form/ConfigForm.php:550
 msgid "Skip \"rendering\" links in manifest (download)"
 msgstr "Ignorer les liens « rendering » dans le manifeste (téléchargement)"
 
-#: src/Form/ConfigForm.php:548
+#: src/Form/ConfigForm.php:551
 msgid ""
 "When checked, viewers will not display a download button. When module Access "
 "is active, \"rendering\" is always exposed only for resources with status "
@@ -1589,22 +1626,22 @@ msgstr ""
 "Lorsque le module Access est actif, « rendering » n’est accessible que pour "
 "les ressources dont le statut est « libre »."
 
-#: src/Form/ConfigForm.php:561
+#: src/Form/ConfigForm.php:564
 msgid "Media types of files to include in download"
 msgstr "Types des médias pour le téléchargement"
 
-#: src/Form/ConfigForm.php:576
+#: src/Form/ConfigForm.php:579
 msgid "Select media-types to download"
 msgstr "Choisissez les types de fichiers à télécharger"
 
-#: src/Form/ConfigForm.php:586
+#: src/Form/ConfigForm.php:589
 msgid ""
 "Add a \"rendering\" link to download all files as zip (module ZipDownload)"
 msgstr ""
 "Ajouter un lien « Rendu » pour télécharger tous les fichiers au format zip "
 "(module ZipDownload)"
 
-#: src/Form/ConfigForm.php:587
+#: src/Form/ConfigForm.php:590
 msgid ""
 "Requires module ZipDownload enabled on the site. Adds a manifest-level "
 "rendering link pointing to the zip download endpoint."
@@ -1612,76 +1649,76 @@ msgstr ""
 "Nécessite lactivation du module ZipDownload sur le site. Ajoute un lien de "
 "rendu au niveau du manifeste pour télécharger le fichier zip."
 
-#: src/Form/ConfigForm.php:600
+#: src/Form/ConfigForm.php:603
 msgid "Property to set the start page (may be an index, a media or a time)"
 msgstr ""
 "Propriété pour indiquer la page de démarrage (peut être un index, un média "
 "ou un horodatage)"
 
-#: src/Form/ConfigForm.php:617
+#: src/Form/ConfigForm.php:620
 msgid ""
 "Use the primary media as start page, except when property above is filled"
 msgstr ""
 "Utiliser le média principal comme page d’accueil, sauf si le champ ci-dessus "
 "est renseigné"
 
-#: src/Form/ConfigForm.php:630
+#: src/Form/ConfigForm.php:633
 msgid "Property for structures"
 msgstr "Propriété pour les structures"
 
-#: src/Form/ConfigForm.php:633
+#: src/Form/ConfigForm.php:636
 msgid "Refer to the following URL for the input format."
 msgstr "Merci de consulter l’url suivante pour le format de saisie."
 
-#: src/Form/ConfigForm.php:649
+#: src/Form/ConfigForm.php:652
 msgid "Structures from property and TEI file (iiif v3)"
 msgstr "Structures issues des propriétés et du fichier tei (iiif v3)"
 
-#: src/Form/ConfigForm.php:650
+#: src/Form/ConfigForm.php:653
 msgid ""
 "When the module Iiif Search is active, the table of contents of a TEI file "
 "attached to an item can be used as a structure."
 msgstr ""
-"Lorsque le module « Iiif Search » est activé, la table des matières d'un "
+"Lorsque le module « Iiif Search » est activé, la table des matières d’un "
 "fichier tei associé à un élément peut être utilisée comme structure."
 
-#: src/Form/ConfigForm.php:652 src/Form/ConfigForm.php:670
+#: src/Form/ConfigForm.php:655 src/Form/ConfigForm.php:673
 msgid "Property, else TEI"
 msgstr "Propriété, sinon TEI"
 
-#: src/Form/ConfigForm.php:653 src/Form/ConfigForm.php:671
+#: src/Form/ConfigForm.php:656 src/Form/ConfigForm.php:674
 msgid "TEI, else property"
 msgstr "TEI, sinon propriété"
 
-#: src/Form/ConfigForm.php:654 src/Form/ConfigForm.php:672
+#: src/Form/ConfigForm.php:657 src/Form/ConfigForm.php:675
 msgid "Both"
 msgstr "Les deux"
 
-#: src/Form/ConfigForm.php:667
+#: src/Form/ConfigForm.php:670
 msgid "Structures from property and TEI file (iiif v2)"
 msgstr "Structures issues des propriétés et du fichier tei (iiif v2)"
 
-#: src/Form/ConfigForm.php:668
+#: src/Form/ConfigForm.php:671
 msgid "Most viewers for iiif v2 display a single structure."
 msgstr ""
 "La plupart des visionneuses pour iiif v2 affichent une seule structure."
 
-#: src/Form/ConfigForm.php:686
+#: src/Form/ConfigForm.php:689
 msgid "Skip the flat structure appended when no structure is set"
 msgstr ""
 "Ignorer la structure plate ajoutée quand aucune structure n’est définie"
 
-#: src/Form/ConfigForm.php:687
+#: src/Form/ConfigForm.php:690
 msgid "This flat structure can fix some issues on old versions of viewers."
 msgstr ""
 "Cette structure plate corrige certains problèmes des anciennes versions des "
 "visionneuses."
 
-#: src/Form/ConfigForm.php:700
+#: src/Form/ConfigForm.php:703
 msgid "Property to use for viewing direction"
 msgstr "Propriété à utiliser pour le sens de lecture"
 
-#: src/Form/ConfigForm.php:701
+#: src/Form/ConfigForm.php:704
 msgid ""
 "If any, the first value will be added to indicate the viewing direction of "
 "the manifest."
@@ -1689,11 +1726,11 @@ msgstr ""
 "Si présent, la première valeur sera ajoutée pour indiquer le sens de lecture "
 "du manifeste."
 
-#: src/Form/ConfigForm.php:718
+#: src/Form/ConfigForm.php:721
 msgid "Default viewing direction"
 msgstr "Sens de lecture par défaut"
 
-#: src/Form/ConfigForm.php:719
+#: src/Form/ConfigForm.php:722
 msgid ""
 "If any, and if there is no metadata for the property above, this value will "
 "be added in all manifests."
@@ -1701,23 +1738,23 @@ msgstr ""
 "Si présent et si la propriété ci-dessus ne contient pas de valeur, cette "
 "valeur sera ajoutée à tous les manifestes."
 
-#: src/Form/ConfigForm.php:722
+#: src/Form/ConfigForm.php:725
 msgid "Left to right"
 msgstr "De gauche à droite"
 
-#: src/Form/ConfigForm.php:723
+#: src/Form/ConfigForm.php:726
 msgid "Right to left"
 msgstr "De droite à gauche"
 
-#: src/Form/ConfigForm.php:724
+#: src/Form/ConfigForm.php:727
 msgid "Top to bottom"
 msgstr "De haut en bas"
 
-#: src/Form/ConfigForm.php:725
+#: src/Form/ConfigForm.php:728
 msgid "Bottom to top"
 msgstr "De bas en haut"
 
-#: src/Form/ConfigForm.php:739
+#: src/Form/ConfigForm.php:742
 msgid ""
 "Property to use in item or media to set a placeholder canvas for waiting or "
 "warning"
@@ -1725,7 +1762,7 @@ msgstr ""
 "Propriété à utiliser pour le contenu ou le média pour définir le canevas "
 "d’espace réservé pour attendre ou prévenir"
 
-#: src/Form/ConfigForm.php:740
+#: src/Form/ConfigForm.php:743
 msgid ""
 "May be a url to a placeholder file, a list of media to protect, a string "
 "with the value below, or a boolean value, in which case the default "
@@ -1735,11 +1772,11 @@ msgstr ""
 "médias à protéger, d’une chaîne de caractères avec la valeur ci-dessous, une "
 "valeur booléenne, auquel cas le canevas par défaut est utilisé."
 
-#: src/Form/ConfigForm.php:758
+#: src/Form/ConfigForm.php:761
 msgid "Value to match to display the placeholder canvas"
 msgstr "Valeur à trouver pour afficher l’avertissement"
 
-#: src/Form/ConfigForm.php:759
+#: src/Form/ConfigForm.php:762
 msgid ""
 "This option is used only when the property above is a string, for example "
 "\"Informed public\". The warning with the url below will be displayed when "
@@ -1750,15 +1787,15 @@ msgstr ""
 "contenant l’url ci-dessous s’affichera lorsque la propriété aura cette "
 "valeur."
 
-#: src/Form/ConfigForm.php:772
+#: src/Form/ConfigForm.php:775
 msgid "Url to use as a default placeholder canvas"
 msgstr "Url à utiliser pour le canevas de l’espace réservé par défaut"
 
-#: src/Form/ConfigForm.php:785
+#: src/Form/ConfigForm.php:788
 msgid "Property to use for behavior (viewing hint)"
 msgstr "Propriété à utiliser pour le comportement (mode de visualisation)"
 
-#: src/Form/ConfigForm.php:786
+#: src/Form/ConfigForm.php:789
 msgid ""
 "If any, the first value will be added to indicate the viewing hint of the "
 "manifest and the canvas."
@@ -1766,11 +1803,11 @@ msgstr ""
 "Si présent, la première valeur sera ajoutée pour indiquer le mode de "
 "visualisation dans le manifeste et le canevas."
 
-#: src/Form/ConfigForm.php:803
+#: src/Form/ConfigForm.php:806
 msgid "Default behavior (viewing hint)"
 msgstr "Comportement par défaut (aide pour la vue)"
 
-#: src/Form/ConfigForm.php:804
+#: src/Form/ConfigForm.php:807
 msgid ""
 "If any, and if there is no metadata for the property above, these values "
 "will be added in all manifests and canvases."
@@ -1778,51 +1815,51 @@ msgstr ""
 "Si présent et si la propriété ci-dessus ne contient pas de valeur, ces "
 "valeurs seront ajoutées dans tous les manifestes et canevas."
 
-#: src/Form/ConfigForm.php:810
+#: src/Form/ConfigForm.php:813
 msgid "Auto-advance"
 msgstr "Avancée automatique"
 
-#: src/Form/ConfigForm.php:811
+#: src/Form/ConfigForm.php:814
 msgid "No auto-advance"
 msgstr "Pas d’avancée automatique"
 
-#: src/Form/ConfigForm.php:812
+#: src/Form/ConfigForm.php:815
 msgid "Repeat"
 msgstr "Répéter"
 
-#: src/Form/ConfigForm.php:813
+#: src/Form/ConfigForm.php:816
 msgid "No repeat"
 msgstr "Pas de répétition"
 
-#: src/Form/ConfigForm.php:815
+#: src/Form/ConfigForm.php:818
 msgid "Unordered"
 msgstr "Sans tri"
 
-#: src/Form/ConfigForm.php:816
+#: src/Form/ConfigForm.php:819
 msgid "Individuals"
 msgstr "Pages uniques"
 
-#: src/Form/ConfigForm.php:817
+#: src/Form/ConfigForm.php:820
 msgid "Continuous"
 msgstr "Continu"
 
-#: src/Form/ConfigForm.php:818
+#: src/Form/ConfigForm.php:821
 msgid "Paged"
 msgstr "Paginé"
 
-#: src/Form/ConfigForm.php:819
+#: src/Form/ConfigForm.php:822
 msgid "Facing pages"
 msgstr "Pages en vis-à-vis"
 
-#: src/Form/ConfigForm.php:820
+#: src/Form/ConfigForm.php:823
 msgid "Non-paged"
 msgstr "Non paginé"
 
-#: src/Form/ConfigForm.php:843
+#: src/Form/ConfigForm.php:846
 msgid "Label for each file"
 msgstr "Libellé pour chaque fichier"
 
-#: src/Form/ConfigForm.php:844
+#: src/Form/ConfigForm.php:847
 msgid ""
 "This value can be used to indicate the page number in multi-paged documents. "
 "The position is used when there is no value."
@@ -1831,47 +1868,47 @@ msgstr ""
 "documents multi-pages. La position est utilisée lorsqu’il n’y a pas de "
 "valeur."
 
-#: src/Form/ConfigForm.php:848
+#: src/Form/ConfigForm.php:851
 msgid "Position in sequence"
 msgstr "Position dans la séquence"
 
-#: src/Form/ConfigForm.php:849
+#: src/Form/ConfigForm.php:852
 msgid "Template title"
 msgstr "Titre du modèle"
 
-#: src/Form/ConfigForm.php:851
+#: src/Form/ConfigForm.php:854
 msgid "File name"
 msgstr "Nom du fichier"
 
-#: src/Form/ConfigForm.php:852
+#: src/Form/ConfigForm.php:855
 msgid "Template title, else file name"
 msgstr "Titre du modèle, sinon le nom de fichier"
 
-#: src/Form/ConfigForm.php:853
+#: src/Form/ConfigForm.php:856
 msgid "Property if any, else file name"
 msgstr "Propriété si présente, sinon le nom de fichier"
 
-#: src/Form/ConfigForm.php:859
+#: src/Form/ConfigForm.php:862
 msgid "Select an option…"
 msgstr "Choisir une option…"
 
-#: src/Form/ConfigForm.php:868
+#: src/Form/ConfigForm.php:871
 msgid "Property for files label"
 msgstr "Propriété pour le libellé des fichiers"
 
-#: src/Form/ConfigForm.php:885
+#: src/Form/ConfigForm.php:888
 msgid "Logo of the institution (asset)"
 msgstr "Logo de l’institution (fichier)"
 
-#: src/Form/ConfigForm.php:898
+#: src/Form/ConfigForm.php:901
 msgid "Logo of the institution (url, when asset is not set above)"
-msgstr "Logo de l'institution (url, si le fichier n’est pas défini ci-dessus)"
+msgstr "Logo de l’institution (url, si le fichier n’est pas défini ci-dessus)"
 
-#: src/Form/ConfigForm.php:911
+#: src/Form/ConfigForm.php:914
 msgid "Link for descriptive metadata"
 msgstr "Lien pour les métadonnées descriptives"
 
-#: src/Form/ConfigForm.php:912
+#: src/Form/ConfigForm.php:915
 msgid ""
 "Some viewers display urls (for resources and uris) as plain text. This "
 "option presents them as a html link."
@@ -1879,59 +1916,42 @@ msgstr ""
 "Certaines visionneuses affichent les urls (pour les ressources et les uris) "
 "en texte simple. Cette option les présente en lien html."
 
-#: src/Form/ConfigForm.php:926
+#: src/Form/ConfigForm.php:929
 msgid "Limit properties for collection in manifest"
 msgstr "Limiter les propriétés de la collection dans le manifeste"
 
-#: src/Form/ConfigForm.php:927 src/Form/ConfigForm.php:948
-#: src/Form/ConfigForm.php:969
+#: src/Form/ConfigForm.php:930 src/Form/ConfigForm.php:951
+#: src/Form/ConfigForm.php:972
 msgid "If empty, all public values will be output."
 msgstr "Si vide, toutes les valeurs publiques seront publiées."
 
-#: src/Form/ConfigForm.php:938 src/Form/ConfigForm.php:959
-#: src/Form/ConfigForm.php:980 src/Form/ConfigForm.php:998
-#: src/Form/ConfigForm.php:1015 src/Form/ConfigForm.php:1032
+#: src/Form/ConfigForm.php:941 src/Form/ConfigForm.php:962
+#: src/Form/ConfigForm.php:983 src/Form/ConfigForm.php:1001
+#: src/Form/ConfigForm.php:1018 src/Form/ConfigForm.php:1035
 msgid "Select one or more properties…"
 msgstr "Choisir une ou plusieurs propriétés…"
 
-#: src/Form/ConfigForm.php:947
+#: src/Form/ConfigForm.php:950
 msgid "Limit properties for item in manifest"
 msgstr "Limiter les propriétés du contenu dans le manifeste"
 
-#: src/Form/ConfigForm.php:968
+#: src/Form/ConfigForm.php:971
 msgid "Limit properties for media in manifest"
 msgstr "Limiter les propriétés du média dans le manifeste"
 
-#: src/Form/ConfigForm.php:990
+#: src/Form/ConfigForm.php:993
 msgid "Skip properties for collection in manifest"
 msgstr "Ignorer les propriétés pour la collection dans le manifeste"
 
-#: src/Form/ConfigForm.php:1007
+#: src/Form/ConfigForm.php:1010
 msgid "Skip properties for item in manifest"
 msgstr "Ignorer les propriétés pour le contenu dans le manifeste"
 
-#: src/Form/ConfigForm.php:1024
+#: src/Form/ConfigForm.php:1027
 msgid "Skip properties for media in manifest"
 msgstr "Ignorer les propriétés pour le media dans le manifeste"
 
-#: src/Form/ConfigForm.php:1045
-msgid "External image server base url (required to use an external server)"
-msgstr ""
-"Url de base du serveur d’images (nécessaire pour utiliser un serveur "
-"d’images tiers)"
-
-#: src/Form/ConfigForm.php:1046
-msgid ""
-"When using an external server like Cantaloupe or IIPImage. this url must be "
-"set, for example: https://iiif.example.org/iiif. All IIIF image urls will be "
-"rewritten to use this base instead of the Omeka one."
-msgstr ""
-"Lorsque vous utilisez un serveur externe tel que Cantaloupe ou IIPImage, "
-"cette url doit être définie, par exemple : https://iiif.example.org/iiif. "
-"Toutes les urls d’images IIIF seront réécrites pour utiliser cette base à la "
-"place de celle d’Omeka."
-
-#: src/Form/ConfigForm.php:1065
+#: src/Form/ConfigForm.php:1054
 msgid ""
 "The remaining image server settings are configured in the tab of the module "
 "Image Server."
@@ -1939,11 +1959,11 @@ msgstr ""
 "Les autres paramètres du serveur d’images se configurent dans l’onglet du "
 "module « Serveur d’images »."
 
-#: src/Form/ConfigForm.php:1075
+#: src/Form/ConfigForm.php:1065
 msgid "Default IIIF image api version"
 msgstr "Version API IIIF par défaut pour le manifeste"
 
-#: src/Form/ConfigForm.php:1076
+#: src/Form/ConfigForm.php:1066
 msgid ""
 "Set the version of the iiif info.json to provide. The image server should "
 "support it."
@@ -1951,45 +1971,45 @@ msgstr ""
 "Indiquer la version iiif à fournir pour info.json. Le serveur d’images doit "
 "la supporter."
 
-#: src/Form/ConfigForm.php:1078
+#: src/Form/ConfigForm.php:1068
 msgid "No image server"
 msgstr "Pas de serveur d’images"
 
-#: src/Form/ConfigForm.php:1079
+#: src/Form/ConfigForm.php:1069
 msgid "Image Api 1"
 msgstr "Image Api 1"
 
-#: src/Form/ConfigForm.php:1080
+#: src/Form/ConfigForm.php:1070
 msgid "Image Api 2"
 msgstr "Image Api 2"
 
-#: src/Form/ConfigForm.php:1081
+#: src/Form/ConfigForm.php:1071
 msgid "Image Api 3"
 msgstr "Image Api 3"
 
-#: src/Form/ConfigForm.php:1095
+#: src/Form/ConfigForm.php:1086
 msgid "Image API 1: max compliance level"
 msgstr "Image API 1 : niveau de conformité maximum’"
 
-#: src/Form/ConfigForm.php:1110
+#: src/Form/ConfigForm.php:1102
 msgid "Image API 2: max compliance level"
 msgstr "Image API 2 : niveau de conformité maximum’"
 
-#: src/Form/ConfigForm.php:1125
+#: src/Form/ConfigForm.php:1118
 msgid "Image API 3: max compliance level"
 msgstr "Image API 3 : niveau de conformité maximum’"
 
-#: src/Form/ConfigForm.php:1141
+#: src/Form/ConfigForm.php:1135
 msgid ""
 "Append the version to the url (to be set inside module.config.php currently)"
 msgstr ""
 "Ajouter la version à l’url (à définir dans le fichier module.config.php)"
 
-#: src/Form/ConfigForm.php:1169
+#: src/Form/ConfigForm.php:1165
 msgid "Media identifier"
 msgstr "Identifiant du média"
 
-#: src/Form/ConfigForm.php:1170
+#: src/Form/ConfigForm.php:1166
 msgid ""
 "Using the full filename with extension for images allows to use an image "
 "server like Cantaloupe sharing the Omeka original files directory. In other "
@@ -2001,65 +2021,100 @@ msgstr ""
 "des fichiers originaux d’Omeka. Dans les autres cas, cette option est "
 "déconseillée car l’identifiant ne doit pas avoir d’extension."
 
-#: src/Form/ConfigForm.php:1173
+#: src/Form/ConfigForm.php:1169
 msgid "Media id"
 msgstr "Id du média"
 
-#: src/Form/ConfigForm.php:1174
+#: src/Form/ConfigForm.php:1170
 msgid "Filename"
 msgstr "Nom de fichier"
 
-#: src/Form/ConfigForm.php:1175
+#: src/Form/ConfigForm.php:1171
 msgid "Filename with extension (all)"
 msgstr "Nom de fichier avec extension (tous)"
 
-#: src/Form/ConfigForm.php:1176
+#: src/Form/ConfigForm.php:1172
 msgid "Filename with extension (image only)"
 msgstr "Nom de fichier avec extension (images seules)"
 
-#: src/Form/ConfigForm.php:1206
+#: src/Form/ConfigForm.php:1190
+msgid "External image server base url (required to use an external server)"
+msgstr ""
+"Url de base du serveur d’images (nécessaire pour utiliser un serveur "
+"d’images tiers)"
+
+#: src/Form/ConfigForm.php:1191
+msgid ""
+"When using an external server like Cantaloupe or IIPImage. this url must be "
+"set, for example: https://iiif.example.org/iiif. All IIIF image urls will be "
+"rewritten to use this base instead of the Omeka one."
+msgstr ""
+"Lorsque vous utilisez un serveur externe tel que Cantaloupe ou IIPImage, "
+"cette url doit être définie, par exemple : https://iiif.example.org/iiif. "
+"Toutes les urls d’images IIIF seront réécrites pour utiliser cette base à la "
+"place de celle d’Omeka."
+
+#: src/Form/ConfigForm.php:1204
+msgid ""
+"Append \"info.json\" to the image iiif identifier (external image server "
+"only)"
+msgstr ""
+"Ajouter « info.json » à l’identifiant iiif de l’image (serveur d’images "
+"externe uniquement)"
+
+#: src/Form/ConfigForm.php:1205
+msgid ""
+"May be required with an external image server that doesn’t manage the url "
+"rewriting to /info.json (iiif specification requires a redirection with http "
+"303). Ignored without the url of an external image server."
+msgstr ""
+"Peut être nécessaire avec un serveur d’images externe qui ne gère pas la "
+"réécriture des url vers /info.json (la spécification iiif impose une "
+"redirection http 303). Ignoré sans l’url d’un serveur d’images externe."
+
+#: src/Form/ConfigForm.php:1218
 msgid "The server supports non-image files"
 msgstr "Le serveur gère les fichiers hors images"
 
-#: src/Form/ConfigForm.php:1207
+#: src/Form/ConfigForm.php:1219
 msgid ""
 "If unchecked, audio, video, models, pdf, etc. will be served through Omeka."
 msgstr ""
 "Si décoché, les fichiers audio, vidéo, modèles, pdf, etc. seront servis via "
 "Omeka."
 
-#: src/Form/ConfigForm.php:1219
+#: src/Form/ConfigForm.php:1232
 msgid "Display the pages of the pdf files as images of the image server"
 msgstr ""
-"Afficher les pages des fichiers pdf sous forme d'images via le serveur "
-"d'images"
+"Afficher les pages des fichiers pdf sous forme d’images via le serveur "
+"d’images"
 
-#: src/Form/ConfigForm.php:1220
+#: src/Form/ConfigForm.php:1233
 msgid ""
 "The image server should render each page of a pdf with the identifier "
 "\"file.pdf;page\", like Cantaloupe. So the viewers display the pdf as "
 "images, with the search and the annotations of the ocr."
 msgstr ""
-"Le serveur d'images doit afficher chaque page d'un fichier pdf portant "
-"l'identifiant « file.pdf;page », à l'instar de Cantaloupe. Ainsi, les "
-"visionneuses affichent le pdf sous forme d'images, avec la fonction de "
-"recherche et les annotations issues de l'ocr."
+"Le serveur d’images doit afficher chaque page d’un fichier pdf portant "
+"l’identifiant « file.pdf;page », à l’instar de Cantaloupe. Ainsi, les "
+"visionneuses affichent le pdf sous forme d’images, avec la fonction de "
+"recherche et les annotations issues de l’ocr."
 
-#: src/Form/ConfigForm.php:1232
+#: src/Form/ConfigForm.php:1246
 msgid ""
 "Resolution of the pages of the pdf files rendered by the image server (dpi)"
 msgstr ""
-"Résolution des pages des fichiers pdf générés par le serveur d'images (ppp)"
+"Résolution des pages des fichiers pdf générés par le serveur d’images (ppp)"
 
-#: src/Form/ConfigForm.php:1233
+#: src/Form/ConfigForm.php:1247
 msgid ""
 "The size of the canvas should be the size of the image. The default "
 "resolution of Cantaloupe is 150 dpi (key \"processor.dpi\")."
 msgstr ""
-"La taille du canevas doit correspondre à celle de l'image. La résolution par "
+"La taille du canevas doit correspondre à celle de l’image. La résolution par "
 "défaut de Cantaloupe est de 150 dpi (clé « processor.dpi »)."
 
-#: src/Form/ConfigForm.php:1247
+#: src/Form/ConfigForm.php:1262
 msgid ""
 "Use \"audio/mp4\" instead of \"audio/mpeg\" (fix playing mp3 in Universal "
 "Viewer v4)"
@@ -2067,15 +2122,15 @@ msgstr ""
 "Utiliser « audio/mp4 » au lieu de « audio/mpeg » (corriger la lecture des "
 "mp3 dans Universal Viewer v4)"
 
-#: src/Form/ConfigForm.php:1261
+#: src/Form/ConfigForm.php:1276
 msgid "Cache manifests"
 msgstr "Mettre les manifestes en cache"
 
-#: src/Form/ConfigForm.php:1271
+#: src/Form/ConfigForm.php:1286
 msgid "Query to filter items to cache"
 msgstr "Requête pour filtrer les contenus à traiter"
 
-#: src/Form/ConfigForm.php:1272
+#: src/Form/ConfigForm.php:1287
 msgid ""
 "This query will be used to select all items whose attached images, audio and "
 "video files will be prepared in the background."
@@ -2083,35 +2138,35 @@ msgstr ""
 "Cette requête servira à sélectionner tous les contenus dont les images, "
 "audio et vidéo attachées seront traitées en arrière-plan."
 
-#: src/Form/ConfigForm.php:1288
+#: src/Form/ConfigForm.php:1303
 msgid "Run caching"
 msgstr "Lancer la mise en cache"
 
-#: src/Form/ConfigForm.php:1300
+#: src/Form/ConfigForm.php:1315
 msgid "Store dimensions"
 msgstr "Enregistrer les dimensions"
 
-#: src/Form/ConfigForm.php:1310
+#: src/Form/ConfigForm.php:1325
 msgid "Scope"
 msgstr "Portée"
 
-#: src/Form/ConfigForm.php:1311
+#: src/Form/ConfigForm.php:1326
 msgid "Choose what to process. At least one must be checked."
 msgstr "Sélectionnez les ressources à traiter. Au moins une doit être cochée."
 
-#: src/Form/ConfigForm.php:1313
+#: src/Form/ConfigForm.php:1328
 msgid "Media attached to items"
 msgstr "Médias associés aux contenus"
 
-#: src/Form/ConfigForm.php:1314
+#: src/Form/ConfigForm.php:1329
 msgid "Digital objects"
 msgstr "Objets numériques"
 
-#: src/Form/ConfigForm.php:1327
+#: src/Form/ConfigForm.php:1342
 msgid "Query to filter items to size"
 msgstr "Requête pour filtrer les contenus à traiter"
 
-#: src/Form/ConfigForm.php:1328
+#: src/Form/ConfigForm.php:1343
 msgid ""
 "This query will be used to select all items whose attached images, audio and "
 "video files will be prepared in the background. Ignored when scope is "
@@ -2121,7 +2176,7 @@ msgstr ""
 "audio et vidéo attachées seront traitées en arrière-plan. Ignorée quand la "
 "portée est « Objets numériques uniquement »."
 
-#: src/Form/ConfigForm.php:1344
+#: src/Form/ConfigForm.php:1359
 msgid "Run sizing"
 msgstr "Lancer le dimensionnement"
 
@@ -2226,14 +2281,14 @@ msgstr ""
 
 #: src/Controller/MediaController.php:85
 msgid "The requested size is not managed."
-msgstr "La taille demandée n'est pas prise en charge."
+msgstr "La taille demandée n’est pas prise en charge."
 
 #: src/Controller/MediaController.php:92
 msgid "The locked file cannot be prepared."
 msgstr "Le fichier verrouillé ne peut pas être préparé."
 
 #: src/Controller/MediaController.php:203
-#: src/Controller/IiifServerControllerTrait.php:176
+#: src/Controller/IiifServerControllerTrait.php:173
 #: src/Controller/NoopServerController.php:49
 #: src/Controller/NoopServerController.php:71
 msgid "Media #{media_id} not found."
@@ -2255,19 +2310,34 @@ msgstr ""
 "Le serveur IIIF a rencontré une erreur qui l’a empêché de répondre : le "
 "fichier final n’a pas été trouvé."
 
-#: src/Controller/PresentationController.php:294
+#: src/Controller/PresentationController.php:43
+#: src/Controller/PresentationController.php:51
+#: src/Controller/PresentationController.php:71
+#: src/Controller/PresentationController.php:95
+#: src/Controller/PresentationController.php:346
+#: src/Controller/PresentationController.php:384
+#: src/Controller/PresentationController.php:410
+#: src/Controller/IiifServerControllerTrait.php:57
+msgid "Resource not found."
+msgstr "Ressource introuvable."
+
+#: src/Controller/PresentationController.php:116
+msgid "Access to this resource is forbidden."
+msgstr "L’accès à cette ressource est interdit."
+
+#: src/Controller/PresentationController.php:328
 msgid "The type \"{type}\" is currently only managed as uri, not url"
 msgstr ""
 "Le type « {type} » est actuellement géré uniquement en tant qu’uri et non url"
 
-#: src/Controller/IiifServerControllerTrait.php:82
+#: src/Controller/IiifServerControllerTrait.php:79
 msgid ""
 "The image server cannot fulfill the request: the arguments are incorrect."
 msgstr ""
 "Le serveur d’images ne peut pas répondre à la requête : les arguments sont "
 "incorrects."
 
-#: src/Controller/IiifServerControllerTrait.php:116
+#: src/Controller/IiifServerControllerTrait.php:113
 msgid "Media #{media_id}\" not found."
 msgstr "Le média #{media_id} n’a pas été trouvé."
 
@@ -2475,30 +2545,3 @@ msgstr "Visionneuse IIIF"
 #~ msgstr ""
 #~ "Les clés obligatoires pour le type de ressource « %s » manquent : "
 #~ "« %2$s » (ressource #%3$d)."
-
-#: Module.php:1018
-msgid ""
-"The option to append \"info.json\" to the image identifier is set, but it is "
-"ignored, because there is no external image server. It may be unset."
-msgstr "L’option qui ajoute « info.json » à l’identifiant de l’image est cochée, mais elle est ignorée, car il n’y a pas de serveur d’images externe. Elle peut être décochée."
-
-#: src/Job/CacheManifests.php:188
-msgid "No manifest could be created: {count} items failed."
-msgstr "Aucun manifeste n’a pu être créé : {count} contenus en échec."
-
-#: src/Job/MediaDimensions.php:244
-msgid "No media could be sized: {count} errors."
-msgstr "Aucune dimension de média n’a pu être calculée : {count} erreurs."
-
-#: src/Form/ConfigForm.php:1193
-msgid ""
-"Append \"info.json\" to the image iiif identifier (external image server "
-"only)"
-msgstr "Ajouter « info.json » à l’identifiant iiif de l’image (serveur d’images externe uniquement)"
-
-#: src/Form/ConfigForm.php:1194
-msgid ""
-"May be required with an external image server that doesn’t manage the url "
-"rewriting to /info.json (iiif specification requires a redirection with http "
-"303). Ignored without the url of an external image server."
-msgstr "Peut être nécessaire avec un serveur d’images externe qui ne gère pas la réécriture des url vers /info.json (la spécification iiif impose une redirection http 303). Ignoré sans l’url d’un serveur d’images externe."
